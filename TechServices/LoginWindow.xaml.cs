@@ -88,6 +88,10 @@ namespace TechServices
                 case "Customer":
                     new CustomerWindow().Show();
                     break;
+
+                case "Accountant":
+                    new AccountantWindow().Show();
+                    break;
             }
 
             this.Close();

@@ -38,6 +38,7 @@
                 <ComboBoxItem Content="موظف" Tag="Employee"/>
                 <ComboBoxItem Content="فني" Tag="Technician"/>
                 <ComboBoxItem Content="عميل" Tag="Customer"/>
+                <ComboBoxItem Content="محاسب" Tag="Accountant"/>
             </ComboBox>
 
             <TextBlock  HorizontalAlignment="Center" Margin="0,0,0,12">
