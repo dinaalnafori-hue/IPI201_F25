@@ -7,6 +7,9 @@
         mc:Ignorable="d"
         Title="AdminWindow" Height="450" Width="800">
     <Grid FlowDirection="RightToLeft">
+        <Grid.LayoutTransform>
+            <ScaleTransform ScaleX="1.25" ScaleY="1.25"/>
+        </Grid.LayoutTransform>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="100"/>
             <ColumnDefinition Width="*"/>
@@ -14,161 +17,89 @@
 
         <Border Grid.Column="0" Background="{StaticResource SidebarBrush}">
             <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="6,12" FlowDirection="LeftToRight">
-                <StackPanel x:Name="SidebarMenu"  Margin="0,14,0,0" HorizontalAlignment="Center">
-                    <Button Click="NavButton_Click" Tag="Home" ToolTip="الرئيسية" Margin="0,0,0,6" Padding="12,2"
+                <StackPanel x:Name="SidebarMenu"  Margin="0,6,0,0" HorizontalAlignment="Center">
+                    <Button Click="NavButton_Click" Tag="Home" ToolTip="الرئيسية" Content="🏠" FontSize="20" Margin="0,0,0,3" Padding="12,2"
                         Background="{StaticResource PrimaryBrush}" Foreground="{StaticResource TextBrush}"
-                        BorderThickness="0" HorizontalContentAlignment="Left">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="🏠" FontSize="15" Margin="0,0,10,0" VerticalAlignment="Center"/>
-                        </StackPanel>
-                    </Button>
+                        BorderThickness="0" HorizontalContentAlignment="Left"/>
 
-                    <Button Click="NavButton_Click" Tag="Customer" ToolTip="ادارة العملاء" Margin="0,0,0,6" Padding="12,2"
+                    <Button Click="NavButton_Click" Tag="Customer" ToolTip="ادارة العملاء" Content="👥" FontSize="20" Margin="0,0,0,3" Padding="12,2"
                     Background="{StaticResource PrimaryBrush}" Foreground="{StaticResource TextBrush}"
-                    BorderThickness="0" HorizontalContentAlignment="Left">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="👥" FontSize="15" Margin="0,0,10,0" VerticalAlignment="Center"/>
-                        </StackPanel>
-                    </Button>
+                    BorderThickness="0" HorizontalContentAlignment="Left"/>
 
-                    <Button Click="NavButton_Click" Tag="Staff" ToolTip="ادارة الموظفين والفنين" Margin="0,0,0,6" Padding="12,2"
+                    <Button Click="NavButton_Click" Tag="Staff" ToolTip="ادارة الموظفين والفنيين" Content="⚒️" FontSize="20" Margin="0,0,0,3" Padding="12,2"
                      Background="{StaticResource PrimaryBrush}" Foreground="{StaticResource TextBrush}"
-                     BorderThickness="0" HorizontalContentAlignment="Left">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="⚒️" FontSize="15" Margin="0,0,10,0" VerticalAlignment="Center"/>
-                        </StackPanel>
-                    </Button>
+                     BorderThickness="0" HorizontalContentAlignment="Left"/>
 
-                    <Button Click="NavButton_Click" Tag="ServiceRequests" ToolTip="طلبات الخدمات التقنية" Margin="0,0,0,6" Padding="12,2"
+                    <Button Click="NavButton_Click" Tag="ServiceRequests" ToolTip="طلبات الخدمات التقنية" Content="📋" FontSize="20" Margin="0,0,0,3" Padding="12,2"
                     Background="{StaticResource PrimaryBrush}" Foreground="{StaticResource TextBrush}"
-                    BorderThickness="0" HorizontalContentAlignment="Left">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="📋" FontSize="15" Margin="0,0,10,0" VerticalAlignment="Center"/>
-                        </StackPanel>
-                    </Button>
+                    BorderThickness="0" HorizontalContentAlignment="Left"/>
 
-                    <Button Click="NavButton_Click" Tag="RequestTracking" ToolTip="تفاصيل الطلب ومتابعة حالته" Margin="0,0,0,6" Padding="12,2"
+                    <Button Click="NavButton_Click" Tag="RequestTracking" ToolTip="تفاصيل الطلب ومتابعة حالته" Content="🔍" FontSize="20" Margin="0,0,0,3" Padding="12,2"
                      Background="{StaticResource PrimaryBrush}" Foreground="{StaticResource TextBrush}"
-                     BorderThickness="0" HorizontalContentAlignment="Left">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="🔍" FontSize="15" Margin="0,0,10,0" VerticalAlignment="Center"/>
-                        </StackPanel>
-                    </Button>
+                     BorderThickness="0" HorizontalContentAlignment="Left"/>
 
-                    <Button Click="NavButton_Click" Tag="TaskAssignment" ToolTip="توزيع المهام" Margin="0,0,0,6" Padding="12,2"
+                    <Button Click="NavButton_Click" Tag="TaskAssignment" ToolTip="توزيع المهام" Content="📌" FontSize="20"  Margin="0,0,0,3" Padding="12,2"
                     Background="{StaticResource PrimaryBrush}" Foreground="{StaticResource TextBrush}"
-                    BorderThickness="0" HorizontalContentAlignment="Left">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="📌" FontSize="15" Margin="0,0,10,0" VerticalAlignment="Center"/>
-                        </StackPanel>
-                    </Button>
+                    BorderThickness="0" HorizontalContentAlignment="Left"/>
 
-                    <Button Click="NavButton_Click" Tag="ServicesPricing" ToolTip="ادارة الخدمات والاسعار" Margin="0,0,0,6" Padding="12,2"
+                    <Button Click="NavButton_Click" Tag="ServicesPricing" ToolTip="ادارة الخدمات والاسعار" Content="🏷️" FontSize="20" Margin="0,0,0,3" Padding="12,2"
                     Background="{StaticResource PrimaryBrush}" Foreground="{StaticResource TextBrush}"
-                    BorderThickness="0" HorizontalContentAlignment="Left">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="🏷️" FontSize="15" Margin="0,0,10,0" VerticalAlignment="Center"/>
-                        </StackPanel>
-                    </Button>
+                    BorderThickness="0" HorizontalContentAlignment="Left"/>
 
-                    <Button Click="NavButton_Click" Tag="Invoices" ToolTip="الفواتير" Margin="0,0,0,6" Padding="12,2"
+                    <Button Click="NavButton_Click" Tag="Invoices" ToolTip="الفواتير" Content="🧾" FontSize="20" Margin="0,0,0,3" Padding="12,2"
                     Background="{StaticResource PrimaryBrush}" Foreground="{StaticResource TextBrush}"
-                    BorderThickness="0" HorizontalContentAlignment="Left">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="🧾" FontSize="15" Margin="0,0,10,0" VerticalAlignment="Center"/>
-                        </StackPanel>
-                    </Button>
+                    BorderThickness="0" HorizontalContentAlignment="Left"/>
 
-                    <Button Click="NavButton_Click" Tag="Payments" ToolTip="المدفوعات" Margin="0,0,0,6" Padding="12,2"
+
+                    <Button Click="NavButton_Click" Tag="Payments" ToolTip="المدفوعات" Content="💳" FontSize="20" Margin="0,0,0,3" Padding="12,2"
                     Background="{StaticResource PrimaryBrush}" Foreground="{StaticResource TextBrush}"
-                    BorderThickness="0" HorizontalContentAlignment="Left">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="💳" FontSize="15" Margin="0,0,10,0" VerticalAlignment="Center"/>
-                        </StackPanel>
-                    </Button>
+                    BorderThickness="0" HorizontalContentAlignment="Left"/>
 
-                    <Button Click="NavButton_Click" Tag="Inventory" ToolTip="المخزون وقطع الغيار" Margin="0,0,0,6" Padding="12,2"
+                    <Button Click="NavButton_Click" Tag="Inventory" ToolTip="المخزون وقطع الغيار" Content="📦" FontSize="20"  Margin="0,0,0,3" Padding="12,2"
                      Background="{StaticResource PrimaryBrush}" Foreground="{StaticResource TextBrush}"
-                     BorderThickness="0" HorizontalContentAlignment="Left">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="📦" FontSize="15" Margin="0,0,10,0" VerticalAlignment="Center"/>
-                        </StackPanel>
-                    </Button>
+                     BorderThickness="0" HorizontalContentAlignment="Left"/>
 
-                    <Button Click="NavButton_Click" Tag="Suppliers" ToolTip="الموردون" Margin="0,0,0,6" Padding="12,2"
+                    <Button Click="NavButton_Click" Tag="Suppliers" ToolTip="الموردون" Content="🚚" FontSize="20" Margin="0,0,0,3" Padding="12,2"
                     Background="{StaticResource PrimaryBrush}" Foreground="{StaticResource TextBrush}"
-                    BorderThickness="0" HorizontalContentAlignment="Left">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="🚚" FontSize="15" Margin="0,0,10,0" VerticalAlignment="Center"/>
-                        </StackPanel>
-                    </Button>
+                    BorderThickness="0" HorizontalContentAlignment="Left"/>
 
-                    <Button Click="NavButton_Click" Tag="Purchases" ToolTip="المشتريات" Margin="0,0,0,6" Padding="12,2"
+                    <Button Click="NavButton_Click" Tag="Purchases" ToolTip="المشتريات" Content="🛒" FontSize="20" Margin="0,0,0,3" Padding="12,2"
                      Background="{StaticResource PrimaryBrush}" Foreground="{StaticResource TextBrush}"
-                     BorderThickness="0" HorizontalContentAlignment="Left">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="🛒" FontSize="15" Margin="0,0,10,0" VerticalAlignment="Center"/>
-                        </StackPanel>
-                    </Button>
+                     BorderThickness="0" HorizontalContentAlignment="Left"/>
 
-                    <Button Click="NavButton_Click" Tag="Expenses" ToolTip="ادارة المصروفات" Margin="0,0,0,6" Padding="12,2"
+                    <Button Click="NavButton_Click" Tag="Expenses" ToolTip="ادارة المصروفات" Content="💸" FontSize="20" Margin="0,0,0,3" Padding="12,2"
                     Background="{StaticResource PrimaryBrush}" Foreground="{StaticResource TextBrush}"
-                    BorderThickness="0" HorizontalContentAlignment="Left">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="💸" FontSize="15" Margin="0,0,10,0" VerticalAlignment="Center"/>
-                        </StackPanel>
-                    </Button>
+                    BorderThickness="0" HorizontalContentAlignment="Left"/>
 
-                    <Button Click="NavButton_Click" Tag="Reports" ToolTip="التقارير والاحصاء" Margin="0,0,0,6" Padding="12,2"
+                    <Button Click="NavButton_Click" Tag="Reports" ToolTip="التقارير والاحصاء" Content="📊" FontSize="20" Margin="0,0,0,3" Padding="12,2"
                     Background="{StaticResource PrimaryBrush}" Foreground="{StaticResource TextBrush}"
-                    BorderThickness="0" HorizontalContentAlignment="Left">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="📊" FontSize="15" Margin="0,0,10,0" VerticalAlignment="Center"/>
-                        </StackPanel>
-                    </Button>
+                    BorderThickness="0" HorizontalContentAlignment="Left"/>
 
-                    <Button Click="NavButton_Click" Tag="Users" ToolTip="ادارة المسخدمين" Margin="0,0,0,6" Padding="12,2"
+                    <Button Click="NavButton_Click" Tag="Users" ToolTip="ادارة المستخدمين" Content="🔐" FontSize="20" Margin="0,0,0,3" Padding="12,2"
                     Background="{StaticResource PrimaryBrush}" Foreground="{StaticResource TextBrush}"
-                    BorderThickness="0" HorizontalContentAlignment="Left">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="🔐" FontSize="15" Margin="0,0,10,0" VerticalAlignment="Center"/>
-                        </StackPanel>
-                    </Button>
+                    BorderThickness="0" HorizontalContentAlignment="Left"/>
 
-                    <Button Click="NavButton_Click" Tag="AuditLog" ToolTip="سجل العمليات" Margin="0,0,0,6" Padding="12,2"
+                    <Button Click="NavButton_Click" Tag="AuditLog" ToolTip="سجل العمليات" Content="🕒" FontSize="20" Margin="0,0,0,3" Padding="12,2"
                     Background="{StaticResource PrimaryBrush}" Foreground="{StaticResource TextBrush}"
-                    BorderThickness="0" HorizontalContentAlignment="Left">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="🕒" FontSize="15" Margin="0,0,10,0" VerticalAlignment="Center"/>
-                        </StackPanel>
-                    </Button>
+                    BorderThickness="0" HorizontalContentAlignment="Left"/>
 
-                    <Button Click="NavButton_Click" Tag="Notifications" ToolTip="التنبيهات" Margin="0,0,0,6" Padding="12,2"
+                    <Button Click="NavButton_Click" Tag="Notifications" ToolTip="التنبيهات" Content="🔔" FontSize="20" Margin="0,0,0,3" Padding="12,2"
                      Background="{StaticResource PrimaryBrush}" Foreground="{StaticResource TextBrush}"
-                     BorderThickness="0" HorizontalContentAlignment="Left">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="🔔" FontSize="15" Margin="0,0,10,0" VerticalAlignment="Center"/>
-                        </StackPanel>
-                    </Button>
+                     BorderThickness="0" HorizontalContentAlignment="Left"/>
 
-                    <Button Click="NavButton_Click" Tag="Settings" ToolTip="الاعدادات" Margin="0,0,0,6" Padding="12,2"
+                    <Button Click="NavButton_Click" Tag="Settings" ToolTip="الاعدادات" Content="⚙️" FontSize="20" Margin="0,0,0,3" Padding="12,2"
                     Background="{StaticResource PrimaryBrush}" Foreground="{StaticResource TextBrush}"
-                    BorderThickness="0" HorizontalContentAlignment="Left">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="⚙️" FontSize="15" Margin="0,0,10,0" VerticalAlignment="Center"/>
-                        </StackPanel>
-                    </Button>
+                    BorderThickness="0" HorizontalContentAlignment="Left"/>
 
-                    <Button Click="LogoutButton_Click" ToolTip="تسجيل خروخ" Margin="0,0,0,6" Background="Transparent" Foreground="#e57373" BorderThickness="0">
-                        <TextBlock Text="🚪" FontSize="15" HorizontalAlignment="Right" VerticalAlignment="Center"/>
-                    </Button>
-
+                    <Button Click="LogoutButton_Click" ToolTip="تسجيل خروج" Content="🚪" FontSize="20" Margin="0,0,0,3" Background="Transparent" Foreground="#e57373" BorderThickness="0"/>
+                    
                 </StackPanel>
             </ScrollViewer>
         </Border>
 
-        <Grid Grid.Column="1" Margin="20">
+        <Grid Grid.Column="1" Margin="10">
             <Frame x:Name="ContentFrame" NavigationUIVisibility="Hidden"/>
         </Grid>
+        <Border Grid.Column="1" Background="{StaticResource CardBrush}"/>
     </Grid>
 </Window>
