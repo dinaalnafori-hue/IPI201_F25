@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:TechServices"
         mc:Ignorable="d"
-        Title="AdminWindow" Height="450" Width="800">
+        Title="AdminWindow" Height="600" Width="1100">
     <Grid FlowDirection="RightToLeft">
         <Grid.LayoutTransform>
             <ScaleTransform ScaleX="1.25" ScaleY="1.25"/>
@@ -49,7 +49,6 @@
                     <Button Click="NavButton_Click" Tag="Invoices" ToolTip="الفواتير" Content="🧾" FontSize="20" Margin="0,0,0,3" Padding="12,2"
                     Background="{StaticResource PrimaryBrush}" Foreground="{StaticResource TextBrush}"
                     BorderThickness="0" HorizontalContentAlignment="Left"/>
-
 
                     <Button Click="NavButton_Click" Tag="Payments" ToolTip="المدفوعات" Content="💳" FontSize="20" Margin="0,0,0,3" Padding="12,2"
                     Background="{StaticResource PrimaryBrush}" Foreground="{StaticResource TextBrush}"
@@ -100,6 +99,5 @@
         <Grid Grid.Column="1" Margin="10">
             <Frame x:Name="ContentFrame" NavigationUIVisibility="Hidden"/>
         </Grid>
-        <Border Grid.Column="1" Background="{StaticResource CardBrush}"/>
     </Grid>
 </Window>

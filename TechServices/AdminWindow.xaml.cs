@@ -28,27 +28,29 @@ namespace TechServices
         }
         private void NavButton_Click(object sender, RoutedEventArgs e)
         {
-            var clickedButton = sender as System.Windows.Controls.Button;
-            if (clickedButton == null)return;
-            var normalTextBrush = (Brush)FindResource("MutedTextBrush");
-            var activeBgBrush = (Brush)FindResource("PrimaryBrush");
-            var activeTextBrush = (Brush)FindResource("TextBrush");
+            if (sender is not Button clickedButton)
+                return;
+
+            var normalTextBrush = (Brush)FindResource("MutedTextBrush") as Brush ?? Brushes.Gray;
+            var activeBgBrush = (Brush)TryFindResource("PrimaryBrush") as Brush ?? Brushes.DodgerBlue;
+            var activeTextBrush = (Brush)TryFindResource("TextBrush") as Brush ?? Brushes.White;
+            string section = (clickedButton.Tag?.ToString() ?? string.Empty).Trim();
             foreach (var child in SidebarMenu.Children)
             {
-                if (child is System.Windows.Controls.Button btn && btn.Tag != null)
+                if (child is Button btn && btn.Tag != null)
                 {
-                    string tagValue = btn.Tag.ToString() ?? string.Empty;
+                    string tagValue = btn.Tag.ToString()!.Trim();
                     if (tagValue != "Home")
                     {
-                        btn.Background = System.Windows.Media.Brushes.Transparent;
+                        btn.Background = Brushes.Transparent;
                         btn.Foreground = normalTextBrush;
                     }
                 }
             }
 
-            string section = clickedButton.Tag?.ToString() ??string.Empty ;
 
-            if (section != "Home")
+
+            if (!string.IsNullOrEmpty(section) && section != "Home")
             {
                 clickedButton.Background = activeBgBrush;
                 clickedButton.Foreground = activeTextBrush;
@@ -57,7 +59,7 @@ namespace TechServices
             Page? targetPage = section switch
             {
                 "Home" => new HomePage(),
-                "Customers" => new CustomersPage(),
+                "Customer" => new CustomersPage(),
                 "Staff" => new StaffPage(),
                 "ServiceRequests" => new ServiceRequestsPage(),
                 "RequestTracking" => new RequestTrackingPage(),

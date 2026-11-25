@@ -5,10 +5,135 @@
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
       xmlns:local="clr-namespace:TechServices.Pages"
       mc:Ignorable="d" 
-      d:DesignHeight="450" d:DesignWidth="800"
-      Title="CustomersPage">
+      d:DesignHeight="600" d:DesignWidth="1100"
+      Title="CustomersPage"
+      FlowDirection="RightToLeft"
+      Background="{DynamicResource BackgroundBrush}">
 
-    <Grid>
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
+        <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+       
+            <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,4">
+            <Button Content="➕ اضافة عميل" Style="{StaticResource PrimaryButton}" Margin="0,0,8,0" Click="Add_Click"/>
+            <Button Content="🖍️ تعديل معلومات عميل" Style="{StaticResource PrimaryButton}" Margin="0,0,8,0" Click="Edit_Click"/>
+            <Button Content="🗑️ حذف عميل" Style="{StaticResource PrimaryButton}" Background="{StaticResource DangerBrush}" Margin="0,0,8,0" Click="Delete_Click"/>
+            <Button Content="👁️ عرض التفاصيل" Style="{StaticResource PrimaryButton}" Margin="0,0,8,0" Click="Details_Click"/>
+        </StackPanel>
+        <WrapPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,10,0">
+            <StackPanel Orientation="Horizontal" Margin="0,0,16,6">
+                <TextBlock Text="🔍 بحث عن عميل" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                <TextBox x:Name="TxtSearchCustomer"  Width="240" VerticalContentAlignment="Center"/>
+                    <Button Content="بحث" Style="{StaticResource PrimaryButton}" Click="Search_Click"/>
+                </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Margin="0,0,16,6">
+                <TextBlock Text="حالة الخدمة" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                <ComboBox x:Name="CmbServiceStatus"  Width="140" SelectedIndex="0">
+                    <ComboBoxItem Content="الكل"/>
+                    <ComboBoxItem Content="منتهية"/>
+                    <ComboBoxItem Content="قيد الاجراء"/>
+                </ComboBox>
+            </StackPanel>
+        </WrapPanel>
+
+        <Border x:Name="FormCard" Grid.Row="2" Style="{StaticResource Card}" Visibility="Collapsed" Margin="0,0,0,12">
+            <StackPanel>
+                <TextBlock Text="بيانات العميل" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,12"/>
+                <UniformGrid Columns="3">
+                    <StackPanel Margin="6,0,6,12">
+                        <TextBlock Text="الاسم الكامل" FontSize="10" Margin="0,0,0,4" Foreground="{StaticResource MutedTextBrush}"/>
+                        <TextBox x:Name="TxtFullName"/>
+                    </StackPanel>
+
+                    <StackPanel Margin="6,0,6,12">
+                        <TextBlock Text="رقم الهاتف " FontSize="10" Margin="0,0,0,4" Foreground="{StaticResource MutedTextBrush}"/>
+                        <TextBox x:Name="TxtPhone"/>
+                    </StackPanel>
+
+                    <StackPanel Margin="6,0,6,12">
+                        <TextBlock Text="البريد الالكتروني  " FontSize="10" Margin="0,0,0,4" Foreground="{StaticResource MutedTextBrush}"/>
+                        <TextBox x:Name="TxtEmail"/>
+                    </StackPanel>
+
+                    <StackPanel Margin="6,0,6,12">
+                        <TextBlock Text="العنوان" FontSize="10" Margin="0,0,0,4" Foreground="{StaticResource MutedTextBrush}"/>
+                        <TextBox x:Name="TxtAddress"/>
+                    </StackPanel>
+
+                    <StackPanel Margin="6,0,6,12">
+                        <TextBlock Text="الخدمة" FontSize="10" Margin="0,0,0,4" Foreground="{StaticResource MutedTextBrush}"/>
+                        <TextBox x:Name="TxtService"/>
+                    </StackPanel>
+
+                </UniformGrid>
+
+                <StackPanel Margin="6,0,6,12">
+                    <TextBlock Text="ملاحظات" FontSize="12" Margin="0,0,0,4" Foreground="{StaticResource MutedTextBrush}"/>
+                    <TextBox x:Name="TxtNotes"  Height="64" TextWrapping="Wrap" AcceptsReturn="True"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="6,0,6,12">
+                    <Button Content="💾 حفظ" Style="{StaticResource PrimaryButton}" Margin="0,0,8,0" Click="CloseForm_Click"/>
+                    <Button Content="إلغاء" Style="{StaticResource PrimaryButton}" Click="CloseForm_Click"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <Border x:Name="DetailsCard" Grid.Row="3" Style="{StaticResource Card}" Visibility="Collapsed" Margin="0,0,0,12">
+            <StackPanel>
+                <Grid Margin="0,0,0,10">
+                    <TextBlock Text="تفاصيل العميل" FontSize="16" FontWeight="SemiBold"/>
+                    <Button Content="✖ إغلاق" HorizontalAlignment="Right" Background="Transparent" BorderThickness="0"
+                      Foreground="{StaticResource TextBrush}" Click="CloseDetails_Click"/>
+                </Grid>
+                <UniformGrid Columns="2">
+                    <StackPanel Margin="6,0">
+                        <TextBlock Text="الطلبات السابقة" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                        <DataGrid x:Name="OrdersTable" Height="150">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="رقم الطلب" Binding="{Binding Id}" Width="*"/>
+                                <DataGridTextColumn Header="الخدمة" Binding="{Binding Service}" Width="*"/>
+                                <DataGridTextColumn Header="التاريخ" Binding="{Binding Date}" Width="*"/>
+                                <DataGridTextColumn Header="الحالة" Binding="{Binding Status}" Width="*"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </StackPanel>
+                    <StackPanel Margin="6,0">
+                        <TextBlock Text="الفواتير" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                        <DataGrid x:Name="InvoicesTable" Height="150">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="رقم الفاتورة" Binding="{Binding Id}" Width="*"/>
+                                <DataGridTextColumn Header="التاريخ" Binding="{Binding Date}" Width="*"/>
+                                <DataGridTextColumn Header="المبلغ" Binding="{Binding Amount, StringFormat={}{0:N2}}" Width="*"/>
+                                <DataGridTextColumn Header="الحالة" Binding="{Binding Status}" Width="*"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </StackPanel>
+                </UniformGrid>
+            </StackPanel>
+        </Border>
+    
+    <Border Grid.Row="4" Style="{StaticResource Card}" Margin="0,8,0,0">
+                <DataGrid x:Name="CustomersTable" Height="260" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="الاسم  " Binding="{Binding Name}" Width="100"/>
+                    <DataGridTextColumn Header="الرقم" Binding="{Binding Id}" Width="100"/>
+                    <DataGridTextColumn Header="العنوان" Binding="{Binding Address}" Width="100"/>
+                    <DataGridTextColumn Header="الهاتف" Binding="{Binding Phone}" Width="100"/>
+                    <DataGridTextColumn Header="البريد الإلكتروني" Binding="{Binding Email}" Width="150"/>
+                    <DataGridTextColumn Header="الخدمة" Binding="{Binding Service}" Width="100"/>
+                    <DataGridTextColumn Header="حالة الخدمة" Binding="{Binding ServiceStatus}" Width="100"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
         
     </Grid>
+    </ScrollViewer>
 </Page>

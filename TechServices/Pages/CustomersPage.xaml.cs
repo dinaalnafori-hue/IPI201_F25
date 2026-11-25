@@ -24,5 +24,55 @@ namespace TechServices.Pages
         {
             InitializeComponent();
         }
-    }
+        private void Add_Click(object sender, RoutedEventArgs e)
+        {
+            DetailsCard.Visibility = Visibility.Collapsed;
+            FormCard.Visibility = Visibility.Visible;
+
+            TxtFullName.Text = string.Empty;
+            TxtPhone.Text = string.Empty;
+            TxtEmail.Text = string.Empty;
+            TxtAddress.Text = string.Empty;
+            TxtService.Text = string.Empty;
+            TxtNotes.Text = string.Empty;
+            CmbServiceStatus.SelectedIndex = 0;
+        }
+
+        private void Edit_Click(object sender, RoutedEventArgs e)
+        {
+            DetailsCard.Visibility = Visibility.Collapsed;
+            FormCard.Visibility = Visibility.Visible;
+        }
+
+        private void Delete_Click(object sender, RoutedEventArgs e)
+        {
+            
+        }
+
+        private void Details_Click(object sender, RoutedEventArgs e)
+        {
+            FormCard.Visibility = Visibility.Collapsed;
+            DetailsCard.Visibility = Visibility.Visible;
+        }
+
+        private void Search_Click(object sender, RoutedEventArgs e)
+        {
+            string searchText = TxtSearchCustomer.Text.Trim();
+        }
+
+        private void CloseForm_Click(object sender, RoutedEventArgs e)
+        {
+            FormCard.Visibility = Visibility.Collapsed;
+        }
+
+      
+
+        private void CloseDetails_Click(object sender, RoutedEventArgs e)
+        {
+            DetailsCard.Visibility = Visibility.Collapsed;
+        }
+
+
+
+        }
 }
