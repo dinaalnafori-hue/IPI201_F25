@@ -33,9 +33,9 @@ namespace TechServices.Pages
             TxtPhone.Text = string.Empty;
             TxtEmail.Text = string.Empty;
             TxtAddress.Text = string.Empty;
-            TxtService.Text = string.Empty;
+            CmbService.Text = string.Empty;
             TxtNotes.Text = string.Empty;
-            CmbServiceStatus.SelectedIndex = 0;
+            CmbFilterRole.SelectedIndex = 0;
         }
 
         private void Edit_Click(object sender, RoutedEventArgs e)
@@ -60,6 +60,29 @@ namespace TechServices.Pages
             string searchText = TxtSearchCustomer.Text.Trim();
         }
 
+        private void FilterRole_Click(object sender, RoutedEventArgs e)
+        {
+            string selectedStatus = (CmbFilterRole.SelectedItem as ComboBoxItem)?.Content?.ToString() ?? string.Empty;
+
+            if (string.IsNullOrEmpty(selectedStatus) || selectedStatus == "الكل")
+            {
+                return;
+            }
+            if (selectedStatus == "منتهية")
+            {
+
+            }
+            if (selectedStatus == "قيد الاجراء")
+            {
+
+            }
+        }
+
+        private void SaveForm_Click(object sender, RoutedEventArgs e)
+        {
+            FormCard.Visibility = Visibility.Collapsed;
+        }
+
         private void CloseForm_Click(object sender, RoutedEventArgs e)
         {
             FormCard.Visibility = Visibility.Collapsed;
@@ -72,7 +95,6 @@ namespace TechServices.Pages
             DetailsCard.Visibility = Visibility.Collapsed;
         }
 
-
-
-        }
+       
+    }
 }

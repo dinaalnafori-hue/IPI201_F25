@@ -9,25 +9,29 @@
       Title="CustomersPage"
       FlowDirection="RightToLeft"
       Background="{DynamicResource BackgroundBrush}">
+    
 
     <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
         <Grid Margin="10">
-        <Grid.RowDefinitions>
+            <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
+           
+                <TextBlock Text="ادارة العملاء" FontSize="22" FontWeight="Bold" Foreground="{StaticResource TextBrush}" Margin="6,0,6,12"/>
+            
 
-       
-            <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,4">
+            <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,4">
             <Button Content="➕ اضافة عميل" Style="{StaticResource PrimaryButton}" Margin="0,0,8,0" Click="Add_Click"/>
             <Button Content="🖍️ تعديل معلومات عميل" Style="{StaticResource PrimaryButton}" Margin="0,0,8,0" Click="Edit_Click"/>
             <Button Content="🗑️ حذف عميل" Style="{StaticResource PrimaryButton}" Background="{StaticResource DangerBrush}" Margin="0,0,8,0" Click="Delete_Click"/>
             <Button Content="👁️ عرض التفاصيل" Style="{StaticResource PrimaryButton}" Margin="0,0,8,0" Click="Details_Click"/>
         </StackPanel>
-        <WrapPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,10,0">
+        <WrapPanel Grid.Row="2" Orientation="Horizontal" Margin="0,0,10,0">
             <StackPanel Orientation="Horizontal" Margin="0,0,16,6">
                 <TextBlock Text="🔍 بحث عن عميل" VerticalAlignment="Center" Margin="0,0,8,0"/>
                 <TextBox x:Name="TxtSearchCustomer"  Width="240" VerticalContentAlignment="Center"/>
@@ -36,15 +40,16 @@
 
             <StackPanel Orientation="Horizontal" Margin="0,0,16,6">
                 <TextBlock Text="حالة الخدمة" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                <ComboBox x:Name="CmbServiceStatus"  Width="140" SelectedIndex="0">
-                    <ComboBoxItem Content="الكل"/>
-                    <ComboBoxItem Content="منتهية"/>
-                    <ComboBoxItem Content="قيد الاجراء"/>
-                </ComboBox>
-            </StackPanel>
+                    <ComboBox x:Name="CmbFilterRole"  Width="140" SelectedIndex="0">
+                        <ComboBoxItem Content="الكل"/>
+                        <ComboBoxItem Content="منتهية"/>
+                        <ComboBoxItem Content="قيد الاجراء"/>
+                    </ComboBox>
+                    <Button Content="تصفية" Style="{StaticResource PrimaryButton}" Click="FilterRole_Click"/>
+                </StackPanel>
         </WrapPanel>
 
-        <Border x:Name="FormCard" Grid.Row="2" Style="{StaticResource Card}" Visibility="Collapsed" Margin="0,0,0,12">
+        <Border x:Name="FormCard" Grid.Row="3" Style="{StaticResource Card}" Visibility="Collapsed" Margin="0,0,0,12">
             <StackPanel>
                 <TextBlock Text="بيانات العميل" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,12"/>
                 <UniformGrid Columns="3">
@@ -70,8 +75,8 @@
 
                     <StackPanel Margin="6,0,6,12">
                         <TextBlock Text="الخدمة" FontSize="10" Margin="0,0,0,4" Foreground="{StaticResource MutedTextBrush}"/>
-                        <TextBox x:Name="TxtService"/>
-                    </StackPanel>
+                            <ComboBox x:Name="CmbService"/>
+                        </StackPanel>
 
                 </UniformGrid>
 
@@ -80,18 +85,17 @@
                     <TextBox x:Name="TxtNotes"  Height="64" TextWrapping="Wrap" AcceptsReturn="True"/>
                 </StackPanel>
                 <StackPanel Orientation="Horizontal" Margin="6,0,6,12">
-                    <Button Content="💾 حفظ" Style="{StaticResource PrimaryButton}" Margin="0,0,8,0" Click="CloseForm_Click"/>
+                    <Button Content="💾 حفظ" Style="{StaticResource PrimaryButton}" Margin="0,0,8,0" Click="SaveForm_Click"/>
                     <Button Content="إلغاء" Style="{StaticResource PrimaryButton}" Click="CloseForm_Click"/>
                 </StackPanel>
             </StackPanel>
         </Border>
 
-        <Border x:Name="DetailsCard" Grid.Row="3" Style="{StaticResource Card}" Visibility="Collapsed" Margin="0,0,0,12">
+        <Border x:Name="DetailsCard" Grid.Row="4" Style="{StaticResource Card}" Visibility="Collapsed" Margin="0,0,0,12">
             <StackPanel>
                 <Grid Margin="0,0,0,10">
                     <TextBlock Text="تفاصيل العميل" FontSize="16" FontWeight="SemiBold"/>
-                    <Button Content="✖ إغلاق" HorizontalAlignment="Right" Background="Transparent" BorderThickness="0"
-                      Foreground="{StaticResource TextBrush}" Click="CloseDetails_Click"/>
+                        <Button Content="✖ إغلاق" HorizontalAlignment="Right"  Style="{StaticResource PrimaryButton}" Click="CloseDetails_Click"/>
                 </Grid>
                 <UniformGrid Columns="2">
                     <StackPanel Margin="6,0">
@@ -120,9 +124,10 @@
             </StackPanel>
         </Border>
     
-    <Border Grid.Row="4" Style="{StaticResource Card}" Margin="0,8,0,0">
+    <Border Grid.Row="5" Style="{StaticResource Card}" Margin="0,8,0,0">
                 <DataGrid x:Name="CustomersTable" Height="260" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False">
                 <DataGrid.Columns>
+                    <DataGridTextColumn Header="#" Binding="{Binding RowNumber}" Width="60"/>
                     <DataGridTextColumn Header="الاسم  " Binding="{Binding Name}" Width="100"/>
                     <DataGridTextColumn Header="الرقم" Binding="{Binding Id}" Width="100"/>
                     <DataGridTextColumn Header="العنوان" Binding="{Binding Address}" Width="100"/>

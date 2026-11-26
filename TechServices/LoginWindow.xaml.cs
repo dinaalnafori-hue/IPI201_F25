@@ -1,4 +1,5 @@
-﻿using System.Text;
+﻿using System.IO.Packaging;
+using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -77,8 +78,12 @@ namespace TechServices
                     new AdminWindow().Show();
                     break;
 
-                case "Employee":
-                    new EmployeeWindow().Show();
+                case "Receptionist":
+                    new ReceptionistWindow().Show();
+                    break;
+
+                case "Storage Officer":
+                    new StorageOfficerWindow().Show();
                     break;
 
                 case "Technician":

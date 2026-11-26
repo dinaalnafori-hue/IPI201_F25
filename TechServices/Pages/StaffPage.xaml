@@ -5,10 +5,124 @@
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
       xmlns:local="clr-namespace:TechServices.Pages"
       mc:Ignorable="d" 
-      d:DesignHeight="450" d:DesignWidth="800"
-      Title="StaffPage">
+      d:DesignHeight="600" d:DesignWidth="1100"
+      Title="StaffPage"
+       FlowDirection="RightToLeft"
+       Background="{DynamicResource BackgroundBrush}">
+   
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
+        <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
 
-    <Grid>
-        
-    </Grid>
+
+            <TextBlock Text="ادارة الموظفين والفنيين" FontSize="22" FontWeight="Bold" Foreground="{StaticResource TextBrush}" Margin="6,0,6,12"/>
+
+            <WrapPanel x:Name="FormCard" Grid.Row="1" Margin="0,0,0,10">
+            <Button Content="➕ إضافة موظف او فني" Click="Add_Click" Style="{StaticResource PrimaryButton}" Margin="0,0,8,8" Padding="12,6"/>
+            <Button Content="🖍️  تعديل بيانات موظف اوفني" Click="Edit_Click" Style="{StaticResource PrimaryButton}" Margin="0,0,8,8" Padding="12,6"/>
+            <Button Content="👁️ عرض الملف الشخصي" Click="Profile_Click" Style="{StaticResource PrimaryButton}" Margin="0,0,8,8" Padding="12,6"/>
+            <Button Content="تفعيل / إيقاف الحساب" Click="ToggleStatus_Click" Style="{StaticResource PrimaryButton}" Background="{StaticResource DangerBrush}" Margin="0,0,8,8" Padding="12,6"/>
+        </WrapPanel>
+
+        <WrapPanel Grid.Row="2" Orientation="Horizontal" Margin="0,0,10,0">
+            <StackPanel Orientation="Horizontal" Margin="0,0,16,6">
+                <TextBlock Text="🔍 بحث عن عميل" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                <TextBox x:Name="TxtSearch"  Width="240" VerticalContentAlignment="Center"/>
+                <Button Content="بحث" Style="{StaticResource PrimaryButton}" Click="Search_Click"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Margin="0,0,16,6">
+                <TextBlock Text="النوع" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                <ComboBox x:Name="CmbFilterRole"  Width="140" SelectedIndex="0">
+                    <ComboBoxItem Content="الكل"/>
+                    <ComboBoxItem Content="موظف"/>
+                    <ComboBoxItem Content="استقبال"/>
+                    <ComboBoxItem Content="محاسب"/>
+                    <ComboBoxItem Content="المسؤول عن المخزون"/>
+                    <ComboBoxItem Content="فني"/>
+                </ComboBox>
+                <Button Content="تصفية" Style="{StaticResource PrimaryButton}" Click="FilterRole_Click"/>
+            </StackPanel>
+        </WrapPanel>
+
+        <Border x:Name="SaffCard" Grid.Row="3" Visibility="Collapsed" BorderBrush="Gray" BorderThickness="1" Padding="12" Margin="0,0,0,10">
+            <StackPanel>
+                    <TextBlock x:Name="TxtFormTitle" Text="البيانات" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,12"/>
+                    <UniformGrid Columns="3">
+                    <StackPanel Width="200" Margin="6,0,6,12">
+                            <TextBlock Text="الاسم" Margin="0,0,0,4" FontSize="10" Foreground="{StaticResource MutedTextBrush}"/>
+                        <TextBox x:Name="TxtName"/>
+                    </StackPanel>
+
+                        <StackPanel Width="200" Margin="6,0,6,12">
+                            <TextBlock Text="رقم الهاتف" Margin="0,0,0,4" FontSize="10" Foreground="{StaticResource MutedTextBrush}"/>
+                            <TextBox x:Name="TxtPhone"/>
+                        </StackPanel>
+
+                        <StackPanel Width="200" Margin="6,0,6,12">
+                            <TextBlock Text="تاريخ التوظيف" Margin="0,0,0,4" FontSize="10" Foreground="{StaticResource MutedTextBrush}"/>
+                        <DatePicker x:Name="DpHireDate"/>
+                    </StackPanel>
+
+                    <StackPanel Width="200" Margin="6,0,6,12">
+                            <TextBlock Text="الوظيفة" Margin="0,0,0,4" FontSize="10" Foreground="{StaticResource MutedTextBrush}"/>
+                        <ComboBox x:Name="CmbRole">
+                            <ComboBoxItem Content="فني"/>
+                            <ComboBoxItem Content="موظف"/>
+                            <ComboBoxItem Content="محاسب"/>
+                            <ComboBoxItem Content="استقبال"/>
+                            <ComboBoxItem Content="المسؤول عن التخزين"/>
+                        </ComboBox>
+                    </StackPanel>
+
+                    <StackPanel Width="200" Margin="6,0,6,12">
+                            <TextBlock Text="الراتب" Margin="0,0,0,4" FontSize="10" Foreground="{StaticResource MutedTextBrush}"/>
+                        <TextBox x:Name="TxtSalary"/>
+                    </StackPanel>
+
+                    <StackPanel Width="200" Margin="6,0,6,12">
+                            <TextBlock Text="حالة الموظف" Margin="0,0,0,4" FontSize="10" Foreground="{StaticResource MutedTextBrush}" />
+                        <ComboBox x:Name="CmbStatus">
+                            <ComboBoxItem Content="نشط"/>
+                            <ComboBoxItem Content="غير نشط"/>
+                        </ComboBox>
+                    </StackPanel>
+                </UniformGrid>
+
+                <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                        <Button Content="💾 حفظ" Style="{StaticResource PrimaryButton}" Margin="0,0,8,0" Click="Save_Click"/>
+                        <Button Content="إغلاق" Click="CloseForm_Click" Style="{StaticResource PrimaryButton}" HorizontalAlignment="Right" Padding="12,6"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <Border x:Name="ProfileCard" Grid.Row="4" Visibility="Collapsed" BorderBrush="Gray" BorderThickness="1" Padding="12" Margin="0,0,0,10">
+            <StackPanel>
+                <TextBlock Text="الملف الشخصي " FontSize="15" FontWeight="Bold" Margin="0,0,0,8"/>
+                <TextBlock x:Name="TxtProfileInfo" Text="اختر حساب لعرض ملفه الشخصي." Margin="0,0,0,10"/>
+                    <Button Content="❌ إغلاق" Click="CloseProfile_Click" HorizontalAlignment="Left"  Style="{StaticResource PrimaryButton}" Padding="12,6"/>
+            </StackPanel>
+            </Border>
+            <Border  Grid.Row="5" Style="{StaticResource Card}" Margin="0,8,0,0">
+                <DataGrid x:Name="EmployeesTable"  AutoGenerateColumns="False" IsReadOnly="True"  CanUserAddRows="False" MinHeight="200">
+                <DataGrid.Columns>
+                <DataGridTextColumn Header="#" Binding="{Binding RowNumber}" Width="60"/>
+                <DataGridTextColumn Header="الاسم" Binding="{Binding Name}" Width="150"/>
+                <DataGridTextColumn Header="رقم الهاتف" Binding="{Binding Phone}" Width="150"/>
+                <DataGridTextColumn Header="تاريخ التوظيف" Binding="{Binding HireDate}" Width="150"/>
+                <DataGridTextColumn Header="الوظيفة" Binding="{Binding Role}" Width="150"/>
+                <DataGridTextColumn Header="الراتب" Binding="{Binding Salary}" Width="150"/>
+                <DataGridTextColumn Header="حالة الموظف" Binding="{Binding Status}" Width="150"/>
+            </DataGrid.Columns>
+                </DataGrid>
+            </Border> 
+        </Grid>
+    </ScrollViewer>
 </Page>

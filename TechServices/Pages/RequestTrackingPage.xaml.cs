@@ -23,6 +23,41 @@ namespace TechServices.Pages
         public RequestTrackingPage()
         {
             InitializeComponent();
+            ActionPanel.Visibility = Visibility.Collapsed;
+        }
+
+        private void ShowActionPanel()
+        {
+            ActionPanel.Visibility = Visibility.Visible;
+        }
+
+        private void RequestsListGrid_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (RequestsListGrid.SelectedItem == null)
+                return;
+        }
+
+        private void EditRequest_Click(object sender, RoutedEventArgs e)
+        {
+            ShowActionPanel();
+        }
+
+        private void AssignTechnician_Click(object sender, RoutedEventArgs e)
+        {
+            ShowActionPanel();
+        }
+
+        private void ChangeStatus_Click(object sender, RoutedEventArgs e)
+        {
+            ShowActionPanel();
+        }
+
+        private void SaveChanges_Click(object sender, RoutedEventArgs e)
+        {
+            ActionPanel.Visibility = Visibility.Collapsed;
         }
     }
+
+
 }
+

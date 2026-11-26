@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -24,5 +25,92 @@ namespace TechServices.Pages
         {
             InitializeComponent();
         }
+
+        private void Add_Click(object sender, RoutedEventArgs e)
+        {
+            ProfileCard.Visibility = Visibility.Collapsed;
+            SaffCard.Visibility = Visibility.Visible;
+
+            TxtName.Text = string.Empty;
+            TxtPhone.Text = string.Empty;
+            DpHireDate.Text = string.Empty;
+            CmbRole.SelectedIndex = -1;
+            TxtSalary.Text = string.Empty;
+            CmbStatus.SelectedIndex= -1;
+            CmbFilterRole.SelectedIndex = -1;
+        }
+
+        private void Edit_Click(object sender, RoutedEventArgs e)
+        {
+            ProfileCard.Visibility = Visibility.Collapsed;
+            SaffCard.Visibility = Visibility.Visible;
+        }
+
+        private void Profile_Click(object sender, RoutedEventArgs e)
+        {
+            SaffCard.Visibility = Visibility.Collapsed;
+            ProfileCard.Visibility = Visibility.Visible;
+        }
+
+        private void ToggleStatus_Click(object sender, RoutedEventArgs e)
+        {
+      
+        }
+
+        private void Search_Click(object sender, RoutedEventArgs e)
+        {
+            string searchText = TxtSearch.Text.Trim();
+        }
+
+        private void FilterRole_Click(object sender, RoutedEventArgs e)
+        {
+            string selectedRole = (CmbFilterRole.SelectedItem as ComboBoxItem)?.Content?.ToString() ?? string.Empty;
+
+            if (string.IsNullOrEmpty(selectedRole) || selectedRole == "الكل")
+            {
+                return;
+            }
+
+            if (selectedRole == "موظف ")
+            {
+
+            }
+
+            if (selectedRole == " استقبال")
+            {
+
+            }
+
+            if (selectedRole == " محاسب")
+            {
+
+            }
+
+            if (selectedRole == "مسؤول عن المخزون ")
+            {
+
+            }
+
+            if (selectedRole == "فني ")
+            {
+
+            }
+        }
+
+        private void Save_Click(object sender, RoutedEventArgs e)
+        {
+            SaffCard.Visibility = Visibility.Collapsed;
+        }
+
+        private void CloseForm_Click(object sender, RoutedEventArgs e)
+        {
+            SaffCard.Visibility = Visibility.Collapsed;
+        }
+
+        private void CloseProfile_Click(object sender, RoutedEventArgs e)
+        {
+            ProfileCard.Visibility = Visibility.Collapsed;
+        }
     }
 }
+

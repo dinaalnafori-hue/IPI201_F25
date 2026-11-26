@@ -23,34 +23,38 @@ namespace TechServices
         public AdminWindow()
         {
             InitializeComponent();
-
+            ResetSidebarButtonsStyle();
             ContentFrame.Navigate(new HomePage());
+        }
+
+        private void ResetSidebarButtonsStyle()
+        {
+            var normalTextBrush = Brushes.White;
+
+            foreach (var child in SidebarMenu.Children)
+            {
+                if (child is Button btn && btn.Tag != null)
+                {
+                    btn.IsEnabled = true;
+                    btn.Opacity = 1.0;
+                    btn.Background = Brushes.Transparent;
+                    btn.BorderBrush = Brushes.Transparent;
+                    btn.BorderThickness = new Thickness(0);
+                    btn.Foreground = normalTextBrush;
+                }
+            }
         }
         private void NavButton_Click(object sender, RoutedEventArgs e)
         {
             if (sender is not Button clickedButton)
                 return;
-
-            var normalTextBrush = (Brush)FindResource("MutedTextBrush") as Brush ?? Brushes.Gray;
-            var activeBgBrush = (Brush)TryFindResource("PrimaryBrush") as Brush ?? Brushes.DodgerBlue;
-            var activeTextBrush = (Brush)TryFindResource("TextBrush") as Brush ?? Brushes.White;
+            var normalTextBrush = (Brush?)TryFindResource("MutedTextBrush") ?? Brushes.Gray;
+            var activeBgBrush = (Brush)TryFindResource("PrimaryBrush") ?? Brushes.DodgerBlue;
+            var activeTextBrush = (Brush)TryFindResource("TxtBrush") ?? Brushes.White;
             string section = (clickedButton.Tag?.ToString() ?? string.Empty).Trim();
-            foreach (var child in SidebarMenu.Children)
-            {
-                if (child is Button btn && btn.Tag != null)
-                {
-                    string tagValue = btn.Tag.ToString()!.Trim();
-                    if (tagValue != "Home")
-                    {
-                        btn.Background = Brushes.Transparent;
-                        btn.Foreground = normalTextBrush;
-                    }
-                }
-            }
+            ResetSidebarButtonsStyle();
 
-
-
-            if (!string.IsNullOrEmpty(section) && section != "Home")
+            if (!string.IsNullOrEmpty(section))
             {
                 clickedButton.Background = activeBgBrush;
                 clickedButton.Foreground = activeTextBrush;

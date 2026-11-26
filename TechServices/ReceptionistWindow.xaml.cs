@@ -15,11 +15,11 @@ using System.Windows.Shapes;
 namespace TechServices
 {
     /// <summary>
-    /// Interaction logic for EmployeeWindow.xaml
+    /// Interaction logic for ReceptionistWindow.xaml
     /// </summary>
-    public partial class EmployeeWindow : Window
+    public partial class ReceptionistWindow : Window
     {
-        public EmployeeWindow()
+        public ReceptionistWindow()
         {
             InitializeComponent();
         }

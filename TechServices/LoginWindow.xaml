@@ -35,7 +35,8 @@
             <TextBlock Text="نوع الحساب"  HorizontalAlignment="Right" Margin="0,0,0,6"/>
             <ComboBox x:Name="RoleBox" Margin="0,0,0,12">
                 <ComboBoxItem Content="مدير" Tag="Admin"/>
-                <ComboBoxItem Content="موظف" Tag="Employee"/>
+                <ComboBoxItem Content="موظف استقبال" Tag="Receptionist"/>
+                <ComboBoxItem Content="مسؤول التخزين" Tag="Storage Officer"/>
                 <ComboBoxItem Content="فني" Tag="Technician"/>
                 <ComboBoxItem Content="عميل" Tag="Customer"/>
                 <ComboBoxItem Content="محاسب" Tag="Accountant"/>

@@ -5,10 +5,176 @@
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
       xmlns:local="clr-namespace:TechServices.Pages"
       mc:Ignorable="d" 
-      d:DesignHeight="450" d:DesignWidth="800"
-      Title="ServiceRequestsPage">
+      d:DesignHeight="600" d:DesignWidth="1100"
+      Title="ServiceRequestsPage"
+     Background="{DynamicResource BackgroundBrush}"
+     FlowDirection="RightToLeft">
 
-    <Grid>
-        
-    </Grid>
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
+    <Grid Margin="10">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <TextBlock Text="طلبات الخدمات التقنية" FontSize="22" FontWeight="Bold" Foreground="{StaticResource TextBrush}" Margin="6,0,6,12"/>
+           
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,12">
+                <Button Content="➕ إضافة طلب" Click="AddRequest_Click" Style="{StaticResource PrimaryButton}" Margin="0,0,8,0" Padding="14,8"/>
+                <Button Content="👁️ فتح تفاصيل الطلب" Click="OpenDetails_Click" Style="{StaticResource PrimaryButton}" Margin="0,0,8,0" Padding="14,8"/>
+        </StackPanel>
+
+            <Border Grid.Row="2" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,0,12">
+                <WrapPanel VerticalAlignment="Center">
+                    <StackPanel Width="220" Margin="0,0,10,8">
+                        <TextBlock Text="🔍 بحث" Margin="0,0,0,4"/>
+                        <TextBox x:Name="TxtSearch"/>
+                    </StackPanel>
+
+                    <StackPanel Width="160" Margin="0,0,10,8">
+                        <TextBlock Text="حالة الطلب" Margin="0,0,0,4"/>
+                        <ComboBox x:Name="CmbFilterStatus" SelectedIndex="0">
+                            <ComboBoxItem Content="الكل"/>
+                            <ComboBoxItem Content="جديد"/>
+                            <ComboBoxItem Content="قيد التنفيذ"/>
+                            <ComboBoxItem Content="مكتمل"/>
+                            <ComboBoxItem Content="ملغي"/>
+                        </ComboBox>
+                    </StackPanel>
+
+                    <StackPanel Width="170" Margin="0,0,10,8">
+                        <TextBlock Text="تاريخ تقديم الطلب" Margin="0,0,0,4"/>
+                        <DatePicker x:Name="DpFilterDate"/>
+                    </StackPanel>
+
+                    <StackPanel Width="160" Margin="0,0,10,8">
+                        <TextBlock Text="الأولوية" Margin="0,0,0,4"/>
+                        <ComboBox x:Name="CmbFilterPriority" SelectedIndex="0">
+                            <ComboBoxItem Content="الكل"/>
+                            <ComboBoxItem Content="منخفضة"/>
+                            <ComboBoxItem Content="متوسطة"/>
+                            <ComboBoxItem Content="عالية"/>
+                            <ComboBoxItem Content="عاجلة"/>
+                        </ComboBox>
+                    </StackPanel>
+
+                    <Button Content="بحث وتصفية" Click="FilterRequests_Click"  Style="{StaticResource PrimaryButton}" VerticalAlignment="Bottom" Margin="0,0,8,8" Padding="14,6"/>
+                    <Button Content="إعادة تعيين" Click="ResetFilter_Click"  Style="{StaticResource PrimaryButton}" VerticalAlignment="Bottom" Margin="0,0,0,8" Padding="14,6"/>
+                </WrapPanel>
+                </Border>
+
+                <Border Grid.Row="3" x:Name="AddRequestCard" Visibility="Collapsed" BorderThickness="1" CornerRadius="8" Padding="14" Margin="0,0,0,12">
+                    <StackPanel>
+                        <TextBlock Text="إضافة طلب خدمة تقنية" FontSize="16" FontWeight="Bold" Margin="0,0,0,12"/>
+
+                        <UniformGrid Columns="4">
+                            <StackPanel Margin="0,0,10,10">
+                                <TextBlock Text="رقم الطلب" Margin="0,0,0,4"/>
+                                <TextBox x:Name="TxtRequestNumber"/>
+                            </StackPanel>
+
+                            <StackPanel Margin="0,0,10,10">
+                                <TextBlock Text="اسم العميل" Margin="0,0,0,4"/>
+                                <TextBox x:Name="TxtCustomerName"/>
+                            </StackPanel>
+
+                        <StackPanel Margin="0,0,10,10">
+                            <TextBlock Text="رقم العميل" Margin="0,0,0,4"/>
+                            <TextBox x:Name="TxtCustomerPhone"/>
+                        </StackPanel>
+
+                        <StackPanel Margin="0,0,0,10">
+                            <TextBlock Text="البريد الإلكتروني" Margin="0,0,0,4"/>
+                            <TextBox x:Name="TxtCustomerEmail"/>
+                        </StackPanel>
+
+                        <StackPanel Margin="0,0,10,10">
+                            <TextBlock Text="العنوان" Margin="0,0,0,4"/>
+                            <TextBox x:Name="TxtAddress"/>
+                        </StackPanel>
+
+                        <StackPanel Margin="0,0,10,10">
+                            <TextBlock Text="تكلفة الخدمة" Margin="0,0,0,4"/>
+                            <TextBox x:Name="TxtServiceCost"/>
+                        </StackPanel>
+
+                        <StackPanel Margin="0,0,10,10">
+                                <TextBlock Text="نوع الخدمة" Margin="0,0,0,4"/>
+                                <ComboBox x:Name="CmbServiceType"/>
+                        </StackPanel>
+
+                        <StackPanel Margin="0,0,0,10">
+                                <TextBlock Text="تاريخ تقديم الطلب" Margin="0,0,0,4"/>
+                                <DatePicker x:Name="DpRequestDate"/>
+                        </StackPanel>
+
+                        <StackPanel Margin="0,0,10,0">
+                                <TextBlock Text="الأولوية" Margin="0,0,0,4"/>
+                                <ComboBox x:Name="CmbPriority">
+                                    <ComboBoxItem Content="منخفضة"/>
+                                    <ComboBoxItem Content="متوسطة"/>
+                                    <ComboBoxItem Content="عالية"/>
+                                    <ComboBoxItem Content="عاجلة"/>
+                                </ComboBox>
+                        </StackPanel>
+
+                        <StackPanel Margin="0,0,10,0">
+                                <TextBlock Text="حالة الطلب" Margin="0,0,0,4"/>
+                                <ComboBox x:Name="CmbStatus">
+                                    <ComboBoxItem Content="جديد"/>
+                                    <ComboBoxItem Content="قيد التنفيذ"/>
+                                    <ComboBoxItem Content="مكتمل"/>
+                                    <ComboBoxItem Content="ملغي"/>
+                                </ComboBox>
+                        </StackPanel>
+
+                        <StackPanel Margin="0,0,10,0">
+                                <TextBlock Text="اسم الفني المسؤول" Margin="0,0,0,4"/>
+                                <ComboBox x:Name="CmbTechnicianName"/>
+                        </StackPanel>
+                        </UniformGrid>
+
+                        <WrapPanel Margin="0,14,0,0">
+                        <Button Content="حفظ الطلب" Click="SaveRequest_Click" Style="{StaticResource PrimaryButton}"  Margin="0,0,8,0" Padding="14,6"/>
+                        <Button Content="إغلاق" Click="CloseAddCard_Click"  Style="{StaticResource PrimaryButton}" Padding="14,6"/>
+                        </WrapPanel>
+                    </StackPanel>
+                </Border>
+
+            <Border Grid.Row="4" x:Name="RequestDetailsCard" Visibility="Collapsed" BorderThickness="1" CornerRadius="8" Padding="14" Margin="0,0,0,12">
+                <StackPanel>
+                    <TextBlock Text="تفاصيل الطلب" FontSize="16" FontWeight="Bold" Margin="0,0,0,8"/>
+                    <TextBlock x:Name="TxtRequestDetails" Text="اختر طلباً من الجدول لعرض تفاصيله." TextWrapping="Wrap" Margin="0,0,0,10"/>
+                    <Button Content="إغلاق" Click="CloseDetailsCard_Click"  Style="{StaticResource PrimaryButton}" HorizontalAlignment="Left" Padding="14,6"/>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Row="5" Style="{StaticResource Card}" Margin="0,8,0,0">
+                <DataGrid Grid.Row="5"
+                      x:Name="RequestsGrid"
+                      MinHeight="260"
+                      AutoGenerateColumns="False"
+                      IsReadOnly="True"
+                      CanUserAddRows="False">
+                <DataGrid.Columns>
+                        <DataGridTextColumn Header="رقم الطلب" Binding="{Binding RequestNumber}" Width="80"/>
+                        <DataGridTextColumn Header="اسم العميل" Binding="{Binding CustomerName}" Width="100"/>
+                        <DataGridTextColumn Header="رقم العميل" Binding="{Binding CustomerPhone}" Width="90"/>
+                        <DataGridTextColumn Header="البريد الإلكتروني" Binding="{Binding CustomerEmail}" Width="100"/>
+                        <DataGridTextColumn Header="العنوان" Binding="{Binding Address}" Width="90"/>
+                        <DataGridTextColumn Header="نوع الخدمة" Binding="{Binding ServiceType}" Width="90"/>
+                        <DataGridTextColumn Header="تكلفة الخدمة" Binding="{Binding ServiceCost}" Width="90"/>
+                        <DataGridTextColumn Header="تاريخ تقديم الطلب" Binding="{Binding RequestDate}" Width="110"/>
+                        <DataGridTextColumn Header="الأولوية" Binding="{Binding Priority}" Width="90"/>
+                        <DataGridTextColumn Header="حالة الطلب" Binding="{Binding Status}" Width="100"/>
+                        <DataGridTextColumn Header="اسم الفني المسؤول" Binding="{Binding TechnicianName}" Width="120"/>
+                    </DataGrid.Columns>
+            </DataGrid>
+            </Border>
+
+        </Grid>
+    </ScrollViewer>
 </Page>
