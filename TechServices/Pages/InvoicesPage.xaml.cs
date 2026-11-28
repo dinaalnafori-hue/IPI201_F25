@@ -23,6 +23,39 @@ namespace TechServices.Pages
         public InvoicesPage()
         {
             InitializeComponent();
+            InvoiceActionPanel.Visibility = Visibility.Collapsed;
+        }
+
+        private void ShowInvoiceActionPanel()
+        {
+            InvoiceActionPanel.Visibility = Visibility.Visible;
+        }
+
+        private void HideInvoiceActionPanel()
+        {
+            InvoiceActionPanel.Visibility = Visibility.Collapsed;
+        }
+
+        private void InvoicesGrid_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (InvoicesGrid.SelectedItem == null)
+                return;
+        }
+
+        private void CreateInvoice_Click(object sender, RoutedEventArgs e)
+        {
+            ShowInvoiceActionPanel();
+        }
+
+        private void ViewOrPrintInvoice_Click(object sender, RoutedEventArgs e)
+        {
+            if (InvoicesGrid.SelectedItem == null)
+                return;
+        }
+
+        private void SaveInvoice_Click(object sender, RoutedEventArgs e)
+        {
+            HideInvoiceActionPanel();
         }
     }
 }

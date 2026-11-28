@@ -5,10 +5,101 @@
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
       xmlns:local="clr-namespace:TechServices.Pages"
       mc:Ignorable="d" 
-      d:DesignHeight="450" d:DesignWidth="800"
-      Title="InvoicesPage">
+      d:DesignHeight="600" d:DesignWidth="1100"
+      Title="InvoicesPage"
+      FlowDirection="RightToLeft"
+      Background="{DynamicResource BackgroundBrush}">
 
-    <Grid>
-        
-    </Grid>
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
+    <Grid Margin="10">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Text="الفواتير" FontSize="22" FontWeight="Bold" Foreground="{StaticResource TextBrush}" Margin="6,0,6,12"/>
+
+            <Border Grid.Row="1"
+                    BorderBrush="#CBD5E1"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    Padding="12"
+                    Margin="0,0,0,12">
+                <StackPanel>
+                    <TextBlock Text="جدول الفواتير" FontSize="15" FontWeight="Bold" Margin="0,0,0,8"/>
+
+                    <DataGrid x:Name="InvoicesGrid" MinHeight="180" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" SelectionChanged="InvoicesGrid_SelectionChanged">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="رقم الفاتورة" Binding="{Binding InvoiceNumber}" Width="120"/>
+                            <DataGridTextColumn Header="اسم العميل" Binding="{Binding CustomerName}" Width="100"/>
+                            <DataGridTextColumn Header="تاريخ الفاتورة" Binding="{Binding InvoiceDate}" Width="130"/>
+                            <DataGridTextColumn Header="المبلغ الإجمالي" Binding="{Binding TotalAmount}" Width="125"/>
+                            <DataGridTextColumn Header="المبلغ المدفوع" Binding="{Binding PaidAmount}" Width="125"/>
+                            <DataGridTextColumn Header="المبلغ المتبقي" Binding="{Binding RemainingAmount}" Width="125"/>
+                            <DataGridTextColumn Header="حالة الفاتورة" Binding="{Binding Status}" Width="120"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Row="2" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,0,12">
+                <WrapPanel>
+                    <Button Content="إنشاء فاتورة" Click="CreateInvoice_Click"  Style="{StaticResource PrimaryButton}" Margin="0,0,8,8" Padding="14,6"/>
+                    <Button Content="عرض وطباعة الفاتورة" Click="ViewOrPrintInvoice_Click" Style="{StaticResource PrimaryButton}" Margin="0,0,8,8" Padding="14,6"/>
+                    <Button Content="حفظ" Click="SaveInvoice_Click"  Style="{StaticResource PrimaryButton}" Margin="0,0,0,8" Padding="14,6"/>
+                </WrapPanel>
+            </Border>
+
+            <Border x:Name="InvoiceActionPanel"
+                    Grid.Row="3"
+                    Visibility="Collapsed"
+                    BorderBrush="#CBD5E1"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    Padding="14">
+                <StackPanel>
+                    <TextBlock Text="بيانات الفاتورة" FontSize="15" FontWeight="Bold" Margin="0,0,0,10"/>
+
+                    <UniformGrid Columns="4">
+                        <StackPanel Margin="0,0,10,10">
+                            <TextBlock Text="اسم العميل" Margin="0,0,0,4"/>
+                            <TextBox x:Name="TxtCustomerName"/>
+                        </StackPanel>
+
+                        <StackPanel Margin="0,0,10,10">
+                            <TextBlock Text="تاريخ الفاتورة" Margin="0,0,0,4"/>
+                            <DatePicker x:Name="DpInvoiceDate"/>
+                        </StackPanel>
+
+                        <StackPanel Margin="0,0,0,10">
+                            <TextBlock Text="حالة الفاتورة" Margin="0,0,0,4"/>
+                            <ComboBox x:Name="CmbInvoiceStatus">
+                                <ComboBoxItem Content="مدفوعة"/>
+                                <ComboBoxItem Content="مدفوعة جزئياً"/>
+                                <ComboBoxItem Content="غير مدفوعة"/>
+                            </ComboBox>
+                        </StackPanel>
+
+                        <StackPanel Margin="0,0,10,10">
+                            <TextBlock Text="المبلغ الإجمالي" Margin="0,0,0,4"/>
+                            <TextBox x:Name="TxtTotalAmount"/>
+                        </StackPanel>
+
+                        <StackPanel Margin="0,0,10,10">
+                            <TextBlock Text="المبلغ المدفوع" Margin="0,0,0,4"/>
+                            <TextBox x:Name="TxtPaidAmount"/>
+                        </StackPanel>
+
+                        <StackPanel Margin="0,0,10,10">
+                            <TextBlock Text="المبلغ المتبقي" Margin="0,0,0,4"/>
+                            <TextBox x:Name="TxtRemainingAmount"/>
+                        </StackPanel>
+                    </UniformGrid>
+                </StackPanel>
+            </Border>
+
+        </Grid>
+    </ScrollViewer>
 </Page>
