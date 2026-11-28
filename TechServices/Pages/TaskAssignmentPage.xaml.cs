@@ -23,6 +23,38 @@ namespace TechServices.Pages
         public TaskAssignmentPage()
         {
             InitializeComponent();
+            TaskActionPanel.Visibility = Visibility.Collapsed;
         }
+
+        private void ShowTaskActionPanel()
+        {
+            TaskActionPanel.Visibility = Visibility.Visible;
+        }
+
+        private void HideTaskActionPanel()
+        {
+            TaskActionPanel.Visibility = Visibility.Collapsed;
+        }
+
+        private void CreateTask_Click(object sender, RoutedEventArgs e)
+        {
+            ShowTaskActionPanel();
+        }
+
+        private void AssignTask_Click(object sender, RoutedEventArgs e)
+        {
+            ShowTaskActionPanel();
+        }
+
+        private void ReassignTask_Click(object sender, RoutedEventArgs e)
+        {
+            ShowTaskActionPanel();
+        }
+
+        private void SaveTask_Click(object sender, RoutedEventArgs e)
+        {
+            HideTaskActionPanel();
+        }
+
     }
 }

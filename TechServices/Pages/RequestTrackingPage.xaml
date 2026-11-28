@@ -32,7 +32,8 @@
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="رقم الطلب" Binding="{Binding RequestNumber}" Width="150"/>
                             <DataGridTextColumn Header="اسم العميل" Binding="{Binding CustomerName}" Width="150"/>
-                            <DataGridTextColumn Header="نوع الخدمة" Binding="{Binding ServiceType}" Width="150"/>
+                                <DataGridTextColumn Header="الخدمة" Binding="{Binding CustomerName}" Width="150"/>
+                                <DataGridTextColumn Header="نوع الخدمة" Binding="{Binding ServiceType}" Width="150"/>
                             <DataGridTextColumn Header="الأولوية" Binding="{Binding Priority}" Width="150"/>
                             <DataGridTextColumn Header="الحالة الحالية" Binding="{Binding Status}" Width="120"/>
                             <DataGridTextColumn Header="الفني المسؤول" Binding="{Binding TechnicianName}" Width="150"/>
@@ -75,6 +76,11 @@
                         <StackPanel Margin="0,0,0,10">
                             <TextBlock Text="البريد الإلكتروني / العنوان" Margin="0,0,0,4"/>
                             <TextBox x:Name="TxtDetailCustomerContact"/>
+                        </StackPanel>
+
+                        <StackPanel Margin="0,0,10,10">
+                            <TextBlock Text=" الخدمة " Margin="0,0,0,4"/>
+                            <ComboBox x:Name="CmbDetailService"/>
                         </StackPanel>
 
                         <StackPanel Margin="0,0,10,10">

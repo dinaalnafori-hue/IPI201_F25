@@ -5,10 +5,116 @@
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
       xmlns:local="clr-namespace:TechServices.Pages"
       mc:Ignorable="d" 
-      d:DesignHeight="450" d:DesignWidth="800"
-      Title="TaskAssignmentPage">
+      d:DesignHeight="600" d:DesignWidth="1100"
+      Title="TaskAssignmentPage"
+      Background="{DynamicResource BackgroundBrush}"
+      FlowDirection="RightToLeft">
 
-    <Grid>
-        
-    </Grid>
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
+    <Grid Margin="10">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Text="توزيع المهام" FontSize="22" FontWeight="Bold" Foreground="{StaticResource TextBrush}" Margin="6,0,6,12"/>
+
+            <UniformGrid Grid.Row="1" Columns="2" Margin="0,0,0,12">
+                <Border BorderThickness="1" CornerRadius="8"  Style="{StaticResource Card}" Padding="12" Margin="0,0,8,0">
+                    <StackPanel>
+                        <TextBlock Text="جدول المهام" FontSize="15" FontWeight="Bold" Margin="0,0,0,8"/>
+                        <DataGrid x:Name="TasksGrid" MinHeight="170" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" SelectionChanged="TasksGrid_SelectionChanged">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="رقم المهمة" Binding="{Binding TaskId}" Width="95"/>
+                                <DataGridTextColumn Header="الطلب المرتبط" Binding="{Binding RequestNumber}" Width="150"/>
+                                <DataGridTextColumn Header="الفني" Binding="{Binding TechnicianName}" Width="125"/>
+                                <DataGridTextColumn Header="الأولوية" Binding="{Binding Priority}" Width="95"/>
+                                <DataGridTextColumn Header="الحالة" Binding="{Binding Status}" Width="105"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </StackPanel>
+                </Border>
+
+                <Border BorderThickness="1" CornerRadius="8"  Style="{StaticResource Card}" Padding="12" Margin="8,0,0,0">
+                    <StackPanel>
+                        <TextBlock Text="قائمة الفنيين" FontSize="15" FontWeight="Bold" Margin="0,0,0,8"/>
+                        <DataGrid x:Name="TechniciansGrid" MinHeight="170" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="الفني" Binding="{Binding TechnicianName}" Width="100"/>
+                                <DataGridTextColumn Header="التخصص" Binding="{Binding Specialty}" Width="100"/>
+                                <DataGridTextColumn Header="عدد المهام" Binding="{Binding AssignedTasksCount}" Width="105"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </StackPanel>
+                </Border>
+            </UniformGrid>
+
+            <Border Grid.Row="2" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,0,12">
+                <WrapPanel>
+                    <Button Content="إنشاء مهمة" Click="CreateTask_Click" Style="{StaticResource PrimaryButton}" Margin="0,0,8,8" Padding="14,6"/>
+                    <Button Content="إسناد المهمة لفني" Click="AssignTask_Click" Style="{StaticResource PrimaryButton}" Margin="0,0,8,8" Padding="14,6"/>
+                    <Button Content="إعادة توزيع المهمة" Click="ReassignTask_Click" Style="{StaticResource PrimaryButton}" Margin="0,0,8,8" Padding="14,6"/>
+                    <Button Content="حفظ" Click="SaveTask_Click" Style="{StaticResource PrimaryButton}" Margin="0,0,0,8" Padding="14,6"/>
+                </WrapPanel>
+            </Border>
+
+            <Border x:Name="TaskActionPanel" Grid.Row="3" Visibility="Collapsed" BorderThickness="1" CornerRadius="8" Padding="14" Margin="0,0,0,12">
+                <StackPanel>
+                    <TextBlock Text="بيانات المهمة والإسناد" FontSize="15" FontWeight="Bold" Margin="0,0,0,10"/>
+
+                    <UniformGrid Columns="3">
+                        <StackPanel Margin="0,0,10,10">
+                            <TextBlock Text="الطلب المرتبط بالمهمة" Margin="0,0,0,4"/>
+                            <ComboBox x:Name="CmbRelatedRequest"/>
+                        </StackPanel>
+
+                        <StackPanel Margin="0,0,10,10">
+                            <TextBlock Text="الفني" Margin="0,0,0,4"/>
+                            <ComboBox x:Name="CmbTechnician"/>
+                        </StackPanel>
+
+                        <StackPanel Margin="0,0,0,10">
+                            <TextBlock Text="الأولوية" Margin="0,0,0,4"/>
+                            <ComboBox x:Name="CmbPriority">
+                                <ComboBoxItem Content="منخفضة"/>
+                                <ComboBoxItem Content="متوسطة"/>
+                                <ComboBoxItem Content="عالية"/>
+                                <ComboBoxItem Content="عاجلة"/>
+                            </ComboBox>
+                        </StackPanel>
+
+                        <StackPanel Margin="0,0,10,10">
+                            <TextBlock Text="حالة المهمة" Margin="0,0,0,4"/>
+                            <ComboBox x:Name="CmbTaskStatus">
+                                <ComboBoxItem Content="جديدة"/>
+                                <ComboBoxItem Content="مسندة"/>
+                                <ComboBoxItem Content="قيد التنفيذ"/>
+                                <ComboBoxItem Content="مكتملة"/>
+                            </ComboBox>
+                        </StackPanel>
+
+                        <StackPanel Margin="0,0,10,10">
+                            <TextBlock Text="تاريخ بدء المهمة" Margin="0,0,0,4"/>
+                            <DatePicker x:Name="DpStartDate"/>
+                        </StackPanel>
+
+                        <StackPanel Margin="0,0,0,10">
+                            <TextBlock Text="الموعد النهائي" Margin="0,0,0,4"/>
+                            <DatePicker x:Name="DpDueDate"/>
+                        </StackPanel>
+                    </UniformGrid>
+
+                    <StackPanel Margin="0,4,0,0">
+                        <TextBlock Text="وصف المهمة" Margin="0,0,0,4"/>
+                        <TextBox x:Name="TxtTaskDescription" Height="75" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"/>
+                    </StackPanel>
+
+                </StackPanel>
+            </Border>
+
+        </Grid>
+    </ScrollViewer>
 </Page>
