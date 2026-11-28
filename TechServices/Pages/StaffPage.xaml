@@ -62,6 +62,14 @@
                     </StackPanel>
 
                         <StackPanel Width="200" Margin="6,0,6,12">
+                            <TextBlock Text="الجنس"  Margin="0,0,0,4" FontSize="10" Foreground="{StaticResource MutedTextBrush}"/>
+                            <ComboBox x:Name="CmbGender">
+                                <ComboBoxItem Content="انثى"/>
+                                <ComboBoxItem Content="ذكر"/>
+                            </ComboBox>
+                        </StackPanel>
+
+                        <StackPanel Width="200" Margin="6,0,6,12">
                             <TextBlock Text="رقم الهاتف" Margin="0,0,0,4" FontSize="10" Foreground="{StaticResource MutedTextBrush}"/>
                             <TextBox x:Name="TxtPhone"/>
                         </StackPanel>
@@ -114,7 +122,8 @@
                 <DataGrid x:Name="EmployeesTable"  AutoGenerateColumns="False" IsReadOnly="True"  CanUserAddRows="False" MinHeight="200">
                 <DataGrid.Columns>
                 <DataGridTextColumn Header="#" Binding="{Binding RowNumber}" Width="60"/>
-                <DataGridTextColumn Header="الاسم" Binding="{Binding Name}" Width="150"/>
+                <DataGridTextColumn Header="الاسم" Binding="{Binding Name}" Width="100"/>
+                <DataGridTextColumn Header="الجنس" Binding="{Binding Name}" Width="80"/>
                 <DataGridTextColumn Header="رقم الهاتف" Binding="{Binding Phone}" Width="150"/>
                 <DataGridTextColumn Header="تاريخ التوظيف" Binding="{Binding HireDate}" Width="150"/>
                 <DataGridTextColumn Header="الوظيفة" Binding="{Binding Role}" Width="150"/>

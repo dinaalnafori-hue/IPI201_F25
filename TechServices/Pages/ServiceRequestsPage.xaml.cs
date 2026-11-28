@@ -35,6 +35,7 @@ namespace TechServices.Pages
             TxtCustomerPhone.Text = string.Empty;
             TxtCustomerEmail.Text = string.Empty;
             TxtAddress.Text = string.Empty;
+            CmbService.SelectedIndex = -1;
             CmbServiceType.SelectedIndex = -1;
             TxtServiceCost.Text = string.Empty;
             DpRequestDate.SelectedDate = null;

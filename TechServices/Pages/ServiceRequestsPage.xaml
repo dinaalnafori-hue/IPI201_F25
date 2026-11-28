@@ -102,6 +102,11 @@
                         </StackPanel>
 
                         <StackPanel Margin="0,0,10,10">
+                            <TextBlock Text=" الخدمة" Margin="0,0,0,4"/>
+                            <ComboBox x:Name="CmbService"/>
+                        </StackPanel>
+
+                        <StackPanel Margin="0,0,10,10">
                                 <TextBlock Text="نوع الخدمة" Margin="0,0,0,4"/>
                                 <ComboBox x:Name="CmbServiceType"/>
                         </StackPanel>
@@ -161,14 +166,15 @@
                       CanUserAddRows="False">
                 <DataGrid.Columns>
                         <DataGridTextColumn Header="رقم الطلب" Binding="{Binding RequestNumber}" Width="80"/>
-                        <DataGridTextColumn Header="اسم العميل" Binding="{Binding CustomerName}" Width="100"/>
-                        <DataGridTextColumn Header="رقم العميل" Binding="{Binding CustomerPhone}" Width="90"/>
-                        <DataGridTextColumn Header="البريد الإلكتروني" Binding="{Binding CustomerEmail}" Width="100"/>
-                        <DataGridTextColumn Header="العنوان" Binding="{Binding Address}" Width="90"/>
-                        <DataGridTextColumn Header="نوع الخدمة" Binding="{Binding ServiceType}" Width="90"/>
-                        <DataGridTextColumn Header="تكلفة الخدمة" Binding="{Binding ServiceCost}" Width="90"/>
-                        <DataGridTextColumn Header="تاريخ تقديم الطلب" Binding="{Binding RequestDate}" Width="110"/>
-                        <DataGridTextColumn Header="الأولوية" Binding="{Binding Priority}" Width="90"/>
+                        <DataGridTextColumn Header="اسم العميل" Binding="{Binding CustomerName}" Width="150"/>
+                        <DataGridTextColumn Header="رقم العميل" Binding="{Binding CustomerPhone}" Width="150"/>
+                        <DataGridTextColumn Header="البريد الإلكتروني" Binding="{Binding CustomerEmail}" Width="150"/>
+                        <DataGridTextColumn Header="العنوان" Binding="{Binding Address}" Width="100"/>
+                        <DataGridTextColumn Header=" الخدمة" Binding="{Binding ServiceType}" Width="100"/>
+                        <DataGridTextColumn Header="نوع الخدمة" Binding="{Binding ServiceType}" Width="100"/>
+                        <DataGridTextColumn Header="تكلفة الخدمة" Binding="{Binding ServiceCost}" Width="100"/>
+                        <DataGridTextColumn Header="تاريخ تقديم الطلب" Binding="{Binding RequestDate}" Width="150"/>
+                        <DataGridTextColumn Header="الأولوية" Binding="{Binding Priority}" Width="100"/>
                         <DataGridTextColumn Header="حالة الطلب" Binding="{Binding Status}" Width="100"/>
                         <DataGridTextColumn Header="اسم الفني المسؤول" Binding="{Binding TechnicianName}" Width="120"/>
                     </DataGrid.Columns>

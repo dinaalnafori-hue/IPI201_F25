@@ -32,6 +32,7 @@ namespace TechServices.Pages
             SaffCard.Visibility = Visibility.Visible;
 
             TxtName.Text = string.Empty;
+            CmbGender.SelectedIndex = -1;
             TxtPhone.Text = string.Empty;
             DpHireDate.Text = string.Empty;
             CmbRole.SelectedIndex = -1;

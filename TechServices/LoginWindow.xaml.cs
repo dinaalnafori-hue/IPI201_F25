@@ -108,6 +108,11 @@ namespace TechServices
             registerWindow.Show();
             this.Hide();
         }
+        private void BtnDatabase_Click(object sender,RoutedEventArgs e)
+        {
+            DatabaseConnectionWindow connectionWindow = new DatabaseConnectionWindow();
+            connectionWindow.ShowDialog();
+        }
     }
 
         
