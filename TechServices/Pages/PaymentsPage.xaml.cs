@@ -23,6 +23,38 @@ namespace TechServices.Pages
         public PaymentsPage()
         {
             InitializeComponent();
+            PaymentActionPanel.Visibility = Visibility.Collapsed;
+        }
+
+        private void ShowPaymentActionPanel()
+        {
+            PaymentActionPanel.Visibility = Visibility.Visible;
+        }
+
+        private void HidePaymentActionPanel()
+        {
+            PaymentActionPanel.Visibility = Visibility.Collapsed;
+        }
+
+        private void PaymentsGrid_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (PaymentsGrid.SelectedItem == null)
+                return;
+        }
+
+        private void RecordPayment_Click(object sender, RoutedEventArgs e)
+        {
+            ShowPaymentActionPanel();
+        }
+
+        private void ViewPaymentDetails_Click(object sender, RoutedEventArgs e)
+        {
+            ShowPaymentActionPanel();
+        }
+
+        private void SavePayment_Click(object sender, RoutedEventArgs e)
+        {
+            HidePaymentActionPanel();
         }
     }
 }

@@ -34,6 +34,7 @@
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="رقم الفاتورة" Binding="{Binding InvoiceNumber}" Width="120"/>
                             <DataGridTextColumn Header="اسم العميل" Binding="{Binding CustomerName}" Width="100"/>
+                            <DataGridTextColumn Header="اسم العميل" Binding="{Binding CustomerName}" Width="100"/>
                             <DataGridTextColumn Header="تاريخ الفاتورة" Binding="{Binding InvoiceDate}" Width="130"/>
                             <DataGridTextColumn Header="المبلغ الإجمالي" Binding="{Binding TotalAmount}" Width="125"/>
                             <DataGridTextColumn Header="المبلغ المدفوع" Binding="{Binding PaidAmount}" Width="125"/>
@@ -52,13 +53,7 @@
                 </WrapPanel>
             </Border>
 
-            <Border x:Name="InvoiceActionPanel"
-                    Grid.Row="3"
-                    Visibility="Collapsed"
-                    BorderBrush="#CBD5E1"
-                    BorderThickness="1"
-                    CornerRadius="8"
-                    Padding="14">
+            <Border x:Name="InvoiceActionPanel" Grid.Row="3" Visibility="Collapsed" BorderThickness="1" CornerRadius="8" Padding="14">
                 <StackPanel>
                     <TextBlock Text="بيانات الفاتورة" FontSize="15" FontWeight="Bold" Margin="0,0,0,10"/>
 
@@ -66,6 +61,11 @@
                         <StackPanel Margin="0,0,10,10">
                             <TextBlock Text="اسم العميل" Margin="0,0,0,4"/>
                             <TextBox x:Name="TxtCustomerName"/>
+                        </StackPanel>
+
+                        <StackPanel Margin="0,0,10,10">
+                            <TextBlock Text="الرقم" Margin="0,0,0,4"/>
+                            <TextBox x:Name="Txtphone"/>
                         </StackPanel>
 
                         <StackPanel Margin="0,0,10,10">
