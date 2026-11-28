@@ -26,6 +26,11 @@ namespace TechServices.Pages
             TaskActionPanel.Visibility = Visibility.Collapsed;
         }
 
+        private void TasksGrid_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            
+        }
+
         private void ShowTaskActionPanel()
         {
             TaskActionPanel.Visibility = Visibility.Visible;

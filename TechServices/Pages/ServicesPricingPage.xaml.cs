@@ -23,6 +23,45 @@ namespace TechServices.Pages
         public ServicesPricingPage()
         {
             InitializeComponent();
+            ServiceActionPanel.Visibility = Visibility.Collapsed;
         }
+
+        private void ShowServiceActionPanel()
+        {
+            ServiceActionPanel.Visibility = Visibility.Visible;
+        }
+
+        private void HideServiceActionPanel()
+        {
+            ServiceActionPanel.Visibility = Visibility.Collapsed;
+        }
+
+        private void ServicesGrid_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (ServicesGrid.SelectedItem == null)
+                return;
+        }
+
+        private void AddService_Click(object sender, RoutedEventArgs e)
+        {
+            ShowServiceActionPanel();
+        }
+
+        private void EditPrice_Click(object sender, RoutedEventArgs e)
+        {
+            ShowServiceActionPanel();
+        }
+
+        private void DeleteOrDisableService_Click(object sender, RoutedEventArgs e)
+        {
+            if (ServicesGrid.SelectedItem == null)
+                return;
+        }
+
+        private void SaveService_Click(object sender, RoutedEventArgs e)
+        {
+            HideServiceActionPanel();
+        }
+
     }
 }

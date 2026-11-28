@@ -5,10 +5,90 @@
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
       xmlns:local="clr-namespace:TechServices.Pages"
       mc:Ignorable="d" 
-      d:DesignHeight="450" d:DesignWidth="800"
-      Title="ServicesPricingPage">
+      d:DesignHeight="600" d:DesignWidth="1100"
+      Title="ServicesPricingPage"
+      Background="{DynamicResource BackgroundBrush}"
+      FlowDirection="RightToLeft">
 
-    <Grid>
-        
-    </Grid>
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
+     <Grid Margin="16">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+       </Grid.RowDefinitions>
+
+            <TextBlock Text="ادارة الخدمات والاسعار" FontSize="22" FontWeight="Bold" Foreground="{StaticResource TextBrush}" Margin="6,0,6,12"/>
+
+            <Border Grid.Row="1" Style="{StaticResource Card}" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,0,12">
+                <StackPanel>
+                    <TextBlock Text="جدول الخدمات" FontSize="15" FontWeight="Bold" Margin="0,0,0,8"/>
+                    <DataGrid x:Name="ServicesGrid" MinHeight="180" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" SelectionChanged="ServicesGrid_SelectionChanged">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header=" الخدمة" Binding="{Binding ServiceName}" Width="100"/>
+                            <DataGridTextColumn Header="نوع الخدمة" Binding="{Binding ServiceName}" Width="100"/>
+                            <DataGridTextColumn Header="السعر الأساسي" Binding="{Binding BasePrice}" Width="130"/>
+                            <DataGridTextColumn Header="المدة التقديرية" Binding="{Binding EstimatedDuration}" Width="140"/>
+                            <DataGridTextColumn Header="الحالة" Binding="{Binding Status}" Width="120"/>
+                            <DataGridTextColumn Header="الوصف" Binding="{Binding Description}" Width="120"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Row="2" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,0,12">
+                <WrapPanel>
+                    <Button Content="إضافة خدمة" Click="AddService_Click" Style="{StaticResource PrimaryButton}" Margin="0,0,8,8" Padding="14,6"/>
+                    <Button Content="تعديل السعر" Click="EditPrice_Click" Style="{StaticResource PrimaryButton}" Margin="0,0,8,8" Padding="14,6"/>
+                    <Button Content="حذف أو تعطيل خدمة" Click="DeleteOrDisableService_Click" Style="{StaticResource PrimaryButton}" Background="{StaticResource DangerBrush}" Margin="0,0,8,8" Padding="14,6"/>
+                    <Button Content="حفظ" Click="SaveService_Click" Style="{StaticResource PrimaryButton}" Margin="0,0,0,8" Padding="14,6"/>
+                </WrapPanel>
+            </Border>
+
+            <Border x:Name="ServiceActionPanel"
+                    Grid.Row="3" Visibility="Collapsed" BorderThickness="1" CornerRadius="8" Padding="14">
+                <StackPanel>
+                    <TextBlock Text="بيانات الخدمة والتسعير" FontSize="15" FontWeight="Bold" Margin="0,0,0,10"/>
+
+                    <UniformGrid Columns="4">
+                        <StackPanel Margin="0,0,10,10">
+                            <TextBlock Text=" الخدمة" Margin="0,0,0,4"/>
+                            <ComboBox x:Name="CmbService"/>
+                        </StackPanel>
+
+                        <StackPanel Margin="0,0,10,10">
+                            <TextBlock Text=" نوع الخدمة" Margin="0,0,0,4"/>
+                            <ComboBox x:Name="CmbServiceType"/>
+                        </StackPanel>
+
+
+                        <StackPanel Margin="0,0,10,10">
+                            <TextBlock Text="السعر الأساسي" Margin="0,0,0,4"/>
+                            <TextBox x:Name="TxtBasePrice"/>
+                        </StackPanel>
+
+                        <StackPanel Margin="0,0,10,10">
+                            <TextBlock Text="المدة التقديرية" Margin="0,0,0,4"/>
+                            <TextBox x:Name="TxtEstimatedDuration"/>
+                        </StackPanel>
+
+                        <StackPanel Margin="0,0,0,10">
+                            <TextBlock Text="حالة الخدمة" Margin="0,0,0,4"/>
+                            <ComboBox x:Name="CmbServiceStatus">
+                                <ComboBoxItem Content="متاحة"/>
+                                <ComboBoxItem Content="غير متاحة"/>
+                            </ComboBox>
+                        </StackPanel>
+                    </UniformGrid>
+
+                    <StackPanel Margin="0,4,0,0">
+                        <TextBlock Text="وصف الخدمة" Margin="0,0,0,4"/>
+                        <TextBox x:Name="TxtServiceDescription" Height="75" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+        </Grid>
+    </ScrollViewer>
 </Page>
