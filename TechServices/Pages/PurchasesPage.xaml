@@ -5,10 +5,121 @@
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
       xmlns:local="clr-namespace:TechServices.Pages"
       mc:Ignorable="d" 
-      d:DesignHeight="450" d:DesignWidth="800"
-      Title="PurchasesPage">
+      d:DesignHeight="600" d:DesignWidth="1000"
+      Title="PurchasesPage"
+      FlowDirection="RightToLeft"
+      Background="{DynamicResource BackgroundBrush}">
 
-    <Grid>
-        
-    </Grid>
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
+        <Grid Margin="10">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Text="المشتريات" FontSize="22" FontWeight="Bold" Foreground="{StaticResource TextBrush}" Margin="6,0,6,12"/>
+
+            <Border Grid.Row="1" Style="{StaticResource Card}" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,0,12">
+                <StackPanel>
+                    <TextBlock Text="جدول المشتريات" FontSize="15" FontWeight="Bold" Margin="0,0,0,8"/>
+
+                    <DataGrid x:Name="PurchasesGrid" MinHeight="180" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" SelectionChanged="PurchasesGrid_SelectionChanged">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="رقم فاتورة الشراء" Binding="{Binding PurchaseInvoiceNumber}" Width="145"/>
+                            <DataGridTextColumn Header="اسم المورد" Binding="{Binding SupplierName}" Width="150"/>
+                            <DataGridTextColumn Header=" الصنف" Binding="{Binding ItemName}" Width="100"/>
+                            <DataGridTextColumn Header="تاريخ الشراء" Binding="{Binding PurchaseDate}" Width="130"/>
+                            <DataGridTextColumn Header="الإجمالي" Binding="{Binding TotalAmount}" Width="125"/>
+                            <DataGridTextColumn Header="طريقة الدفع" Binding="{Binding PaymentMethod}" Width="125"/>
+                            <DataGridTextColumn Header="حالة عملية الشراء" Binding="{Binding PurchaseStatus}" Width="145"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                   
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Row="2" Style="{StaticResource Card}" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,0,12">
+                <StackPanel>
+                    <TextBlock Text="جدول الاصناف" FontSize="15" FontWeight="Bold" Margin="0,0,0,8"/>
+                    <DataGrid x:Name="PurchaseItemsGrid" MinHeight="150" Margin="0,4,0,0" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header=" الصنف" Binding="{Binding ItemName}" Width="100"/>
+                        <DataGridTextColumn Header="الكمية" Binding="{Binding Quantity}" Width="110"/>
+                        <DataGridTextColumn Header="سعر الوحدة" Binding="{Binding UnitPrice}" Width="125"/>
+                        <DataGridTextColumn Header="الإجمالي الفرعي" Binding="{Binding LineTotal}" Width="135"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+                    </StackPanel>
+            </Border>
+
+                <Border Grid.Row="3" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,0,12">
+                <WrapPanel>
+                    <Button Content="إنشاء عملية شراء" Style="{StaticResource PrimaryButton}" Click="CreatePurchase_Click" Margin="0,0,8,8" Padding="14,6"/>
+                    <Button Content="عرض التفاصيل" Style="{StaticResource PrimaryButton}" Click="ViewPurchaseDetails_Click" Margin="0,0,8,8" Padding="14,6"/>
+                    <Button Content="حفظ" Style="{StaticResource PrimaryButton}" Click="SavePurchase_Click" Margin="0,0,0,8" Padding="14,6"/>
+                </WrapPanel>
+            </Border>
+
+           <Border x:Name="PurchaseActionPanel" Grid.Row="4" Visibility="Collapsed" BorderThickness="1" CornerRadius="8" Padding="14">
+            <StackPanel>
+                <TextBlock Text="بيانات عملية الشراء" FontSize="15" FontWeight="Bold" Margin="0,0,0,10"/>
+
+                <UniformGrid Columns="3">
+                    <StackPanel Margin="0,0,10,10">
+                        <TextBlock Text="اسم المورد" Margin="0,0,0,4"/>
+                        <ComboBox x:Name="CmbSupplier"/>
+                    </StackPanel>
+
+                    <StackPanel Margin="0,0,10,10">
+                        <TextBlock Text="تاريخ الشراء" Margin="0,0,0,4"/>
+                        <DatePicker x:Name="DpPurchaseDate"/>
+                    </StackPanel>
+
+                    <StackPanel Margin="0,0,0,10">
+                        <TextBlock Text="طريقة الدفع" Margin="0,0,0,4"/>
+                        <ComboBox x:Name="CmbPaymentMethod">
+                            <ComboBoxItem Content="نقدي"/>
+                                <ComboBoxItem Content="تحويل"/>
+                            </ComboBox>
+                    </StackPanel>
+
+                    <StackPanel Margin="0,0,10,10">
+                        <TextBlock Text="حالة عملية الشراء" Margin="0,0,0,4"/>
+                        <ComboBox x:Name="CmbPurchaseStatus">
+                            <ComboBoxItem Content="قيد المراجعة"/>
+                            <ComboBoxItem Content="معتمدة"/>
+                            <ComboBoxItem Content="ملغاة"/>
+                        </ComboBox>
+                    </StackPanel>
+
+                        <StackPanel Margin="0,0,10,10">
+                            <TextBlock Text="الإجمالي" Margin="0,0,0,4"/>
+                            <TextBox x:Name="TxtTotalAmount"/>
+                        </StackPanel>
+
+                        <StackPanel Margin="0,0,10,10">
+                        <TextBlock Text="الصنف" Margin="0,0,0,4"/>
+                        <ComboBox x:Name="CmbItem"/>
+                    </StackPanel>
+
+                    <StackPanel Margin="0,0,10,10">
+                        <TextBlock Text="كمية الصنف" Margin="0,0,0,4"/>
+                        <TextBox x:Name="TxtItemQuantity"/>
+                    </StackPanel>
+
+                    <StackPanel Margin="0,0,0,10">
+                        <TextBlock Text="سعر الوحدة" Margin="0,0,0,4"/>
+                        <TextBox x:Name="TxtUnitPrice"/>
+                    </StackPanel>
+                </UniformGrid>
+
+            </StackPanel>
+            </Border>
+
+        </Grid>
+    </ScrollViewer>
 </Page>

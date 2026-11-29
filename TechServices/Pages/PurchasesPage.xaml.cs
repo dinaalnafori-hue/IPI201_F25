@@ -23,6 +23,38 @@ namespace TechServices.Pages
         public PurchasesPage()
         {
             InitializeComponent();
+            PurchaseActionPanel.Visibility = Visibility.Collapsed;
+        }
+
+        private void ShowPurchaseActionPanel()
+        {
+            PurchaseActionPanel.Visibility = Visibility.Visible;
+        }
+
+        private void HidePurchaseActionPanel()
+        {
+            PurchaseActionPanel.Visibility = Visibility.Collapsed;
+        }
+
+        private void PurchasesGrid_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (PurchasesGrid.SelectedItem == null)
+                return;
+        }
+
+        private void CreatePurchase_Click(object sender, RoutedEventArgs e)
+        {
+            ShowPurchaseActionPanel();
+        }
+
+        private void ViewPurchaseDetails_Click(object sender, RoutedEventArgs e)
+        {
+            ShowPurchaseActionPanel();
+        }
+
+        private void SavePurchase_Click(object sender, RoutedEventArgs e)
+        {
+            HidePurchaseActionPanel();
         }
     }
 }
