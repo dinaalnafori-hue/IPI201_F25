@@ -23,6 +23,45 @@ namespace TechServices.Pages
         public InventoryPage()
         {
             InitializeComponent();
+            InventoryActionPanel.Visibility = Visibility.Collapsed;
+        }
+
+        private void ShowInventoryActionPanel()
+        {
+            InventoryActionPanel.Visibility = Visibility.Visible;
+        }
+
+        private void HideInventoryActionPanel()
+        {
+            InventoryActionPanel.Visibility = Visibility.Collapsed;
+        }
+
+        private void InventoryGrid_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (InventoryGrid.SelectedItem == null)
+                return;
+        }
+
+        private void AddItem_Click(object sender, RoutedEventArgs e)
+        {
+            ShowInventoryActionPanel();
+        }
+
+        private void EditItem_Click(object sender, RoutedEventArgs e)
+        {
+            if (InventoryGrid.SelectedItem == null)
+                return;
+
+            ShowInventoryActionPanel();
+        }
+
+        private void StockMovements_Click(object sender, RoutedEventArgs e)
+        {
+        }
+
+        private void SaveItem_Click(object sender, RoutedEventArgs e)
+        {
+            HideInventoryActionPanel();
         }
     }
 }

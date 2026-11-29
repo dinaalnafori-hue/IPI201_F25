@@ -6,9 +6,113 @@
       xmlns:local="clr-namespace:TechServices.Pages"
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="800"
-      Title="InventoryPage">
+      Title="InventoryPage"
+      FlowDirection="RightToLeft"
+      Background="{DynamicResource BackgroundBrush}">
 
-    <Grid>
-        
-    </Grid>
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
+        <Grid Margin="10">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Text="المخزون وقطع الغيار" FontSize="22" FontWeight="Bold" Foreground="{StaticResource TextBrush}" Margin="6,0,6,12"/>
+
+            <Border Grid.Row="1" Style="{StaticResource Card}" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,0,12">
+                <StackPanel>
+                    <TextBlock Text="جدول المخزون" FontSize="15" FontWeight="Bold" Margin="0,0,0,8"/>
+
+                    <DataGrid x:Name="InventoryGrid" MinHeight="180" AutoGenerateColumns="False"  IsReadOnly="True" CanUserAddRows="False" SelectionChanged="InventoryGrid_SelectionChanged">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="رمز القطعة" Binding="{Binding ItemCode}" Width="115"/>
+                            <DataGridTextColumn Header="اسم القطعة" Binding="{Binding ItemName}" Width="140"/>
+                            <DataGridTextColumn Header="الوصف" Binding="{Binding Description}" Width="110"/>
+                            <DataGridTextColumn Header="الكمية الحالية" Binding="{Binding QuantityInStock}" Width="110"/>
+                            <DataGridTextColumn Header="الحد الأدنى" Binding="{Binding MinimumQuantity}" Width="100"/>
+                            <DataGridTextColumn Header="الوحدة" Binding="{Binding Unit}" Width="85"/>
+                            <DataGridTextColumn Header="سعر الشراء" Binding="{Binding PurchasePrice}" Width="105"/>
+                            <DataGridTextColumn Header="سعر البيع" Binding="{Binding SellingPrice}" Width="105"/>
+                            <DataGridCheckBoxColumn Header="نشط" Binding="{Binding IsActive}" Width="65"/>
+                            <DataGridTextColumn Header="ملاحظات" Binding="{Binding Notes}" Width="150"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Row="2" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,0,12">
+                <WrapPanel>
+                    <Button Content="إضافة صنف" Click="AddItem_Click" Style="{StaticResource PrimaryButton}" Margin="0,0,8,8" Padding="14,6"/>
+                    <Button Content="تعديل صنف" Click="EditItem_Click" Style="{StaticResource PrimaryButton}" Margin="0,0,8,8" Padding="14,6"/>
+                    <Button Content="سجل حركات المخزون" Click="StockMovements_Click" Style="{StaticResource PrimaryButton}" Margin="0,0,8,8" Padding="14,6"/>
+                    <Button Content="حفظ" Click="SaveItem_Click" Style="{StaticResource PrimaryButton}" Margin="0,0,0,8" Padding="14,6"/>
+                </WrapPanel>
+            </Border>
+
+            <Border x:Name="InventoryActionPanel" Grid.Row="3" Visibility="Collapsed" BorderThickness="1" CornerRadius="8" Padding="14">
+                <StackPanel>
+                    <TextBlock Text="بيانات الصنف" FontSize="15" FontWeight="Bold" Margin="0,0,0,10"/>
+
+                    <UniformGrid Columns="3">
+                        <StackPanel Margin="0,0,10,10">
+                                <TextBlock Text="رمز القطعة" Margin="0,0,0,4"/>
+                                <ComboBox x:Name="CmbItemCode"/>
+                            </StackPanel>
+
+                            <StackPanel Margin="0,0,10,10">
+                                <TextBlock Text="اسم القطعة " Margin="0,0,0,4"/>
+                                <ComboBox x:Name="CmbItemName"/>
+                            </StackPanel>
+
+                            <StackPanel Margin="0,0,0,10">
+                                <TextBlock Text="الوحدة" Margin="0,0,0,4"/>
+                                <TextBox x:Name="TxtUnit"/>
+                            </StackPanel>
+
+                            <StackPanel Margin="0,0,10,10">
+                                <TextBlock Text="الكمية الحالية" Margin="0,0,0,4"/>
+                                <TextBox x:Name="TxtQuantityInStock"/>
+                            </StackPanel>
+
+                            <StackPanel Margin="0,0,10,10">
+                                <TextBlock Text="الحد الأدنى" Margin="0,0,0,4"/>
+                                <TextBox x:Name="TxtMinimumQuantity"/>
+                            </StackPanel>
+
+                            <StackPanel Margin="0,0,0,10">
+                                <TextBlock Text="سعر الشراء " Margin="0,0,0,4"/>
+                                <TextBox x:Name="TxtPurchasePrice"/>
+                            </StackPanel>
+
+                            <StackPanel Margin="0,0,10,10">
+                                <TextBlock Text="سعر البيع " Margin="0,0,0,4"/>
+                                <TextBox x:Name="TxtSellingPrice"/>
+                            </StackPanel>
+
+                            <StackPanel Margin="0,0,10,10">
+                                <TextBlock Text="الوصف " Margin="0,0,0,4"/>
+                                <TextBox x:Name="TxtDescription"/>
+                            </StackPanel>
+
+                            <StackPanel Margin="0,0,0,10">
+                                <TextBlock Text="ملاحظات" Margin="0,0,0,4"/>
+                                <TextBox x:Name="TxtNotes"/>
+                            </StackPanel>
+
+                            <StackPanel Margin="0,8,10,10">
+                            <TextBlock Text="الحالة" Margin="0,0,0,4"/>
+                            <ComboBox x:Name="CmbIsActive" SelectedIndex="0">
+                                <ComboBoxItem Content="نشط"/>
+                                <ComboBoxItem Content="غير نشط"/>
+                            </ComboBox>
+                        </StackPanel>
+                        </UniformGrid>
+                
+                </StackPanel>
+            </Border>
+
+        </Grid>
+    </ScrollViewer>
 </Page>
