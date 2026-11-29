@@ -6,9 +6,74 @@
       xmlns:local="clr-namespace:TechServices.Pages"
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="800"
-      Title="SuppliersPage">
+      Title="SuppliersPage"
+      FlowDirection="RightToLeft"
+      Background="{DynamicResource BackgroundBrush}">
 
-    <Grid>
-        
-    </Grid>
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
+    <Grid Margin="10">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Text="الموردون" FontSize="22" FontWeight="Bold" Foreground="{StaticResource TextBrush}" Margin="6,0,6,12"/>
+
+            <Border Grid.Row="1"  Style="{StaticResource Card}" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,0,12">
+                <StackPanel>
+                    <TextBlock Text="جدول الموردين" FontSize="15" FontWeight="Bold" Margin="0,0,0,8"/>
+
+                    <DataGrid x:Name="SuppliersGrid" MinHeight="180" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" SelectionChanged="SuppliersGrid_SelectionChanged">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="اسم المورد" Binding="{Binding SupplierName}" Width="120"/>
+                            <DataGridTextColumn Header="رقم الهاتف" Binding="{Binding PhoneNumber}" Width="135"/>
+                            <DataGridTextColumn Header="البريد الإلكتروني" Binding="{Binding Email}" Width="180"/>
+                            <DataGridTextColumn Header="العنوان" Binding="{Binding Address}" Width="120"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Row="2" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,0,12">
+                <WrapPanel>
+                    <Button Content="إضافة مورد"  Style="{StaticResource PrimaryButton}" Click="AddSupplier_Click" Margin="0,0,8,8" Padding="14,6"/>
+                    <Button Content="تعديل بيانات المورد"  Style="{StaticResource PrimaryButton}" Click="EditSupplier_Click" Margin="0,0,8,8" Padding="14,6"/>
+                    <Button Content="عرض سجل مشتريات المورد"  Style="{StaticResource PrimaryButton}" Click="ViewSupplierPurchases_Click" Margin="0,0,8,8" Padding="14,6"/>
+                    <Button Content="حفظ"  Style="{StaticResource PrimaryButton}" Click="SaveSupplier_Click" Margin="0,0,0,8" Padding="14,6"/>
+                </WrapPanel>
+            </Border>
+
+            <Border x:Name="SupplierActionPanel" Grid.Row="3" Visibility="Collapsed" BorderThickness="1" CornerRadius="8" Padding="14">
+                <StackPanel>
+                    <TextBlock Text="بيانات المورد" FontSize="15" FontWeight="Bold" Margin="0,0,0,10"/>
+
+                    <UniformGrid Columns="3">
+                        <StackPanel Margin="0,0,10,10">
+                            <TextBlock Text="اسم المورد" Margin="0,0,0,4"/>
+                            <TextBox x:Name="TxtSupplierName"/>
+                        </StackPanel>
+
+                        <StackPanel Margin="0,0,10,10">
+                            <TextBlock Text="رقم الهاتف" Margin="0,0,0,4"/>
+                            <TextBox x:Name="TxtPhoneNumber"/>
+                        </StackPanel>
+
+                        <StackPanel Margin="0,0,0,10">
+                            <TextBlock Text="البريد الإلكتروني" Margin="0,0,0,4"/>
+                            <TextBox x:Name="TxtEmail"/>
+                        </StackPanel>
+
+                        <StackPanel Margin="0,0,10,10">
+                            <TextBlock Text="العنوان" Margin="0,0,0,4"/>
+                            <TextBox x:Name="TxtAddress"/>
+                        </StackPanel>
+
+                    </UniformGrid>
+                </StackPanel>
+            </Border>
+
+        </Grid>
+    </ScrollViewer>
 </Page>

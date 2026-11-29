@@ -23,6 +23,47 @@ namespace TechServices.Pages
         public SuppliersPage()
         {
             InitializeComponent();
+            SupplierActionPanel.Visibility = Visibility.Collapsed;
+        }
+
+        private void ShowSupplierActionPanel()
+        {
+            SupplierActionPanel.Visibility = Visibility.Visible;
+        }
+
+        private void HideSupplierActionPanel()
+        {
+            SupplierActionPanel.Visibility = Visibility.Collapsed;
+        }
+
+        private void SuppliersGrid_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (SuppliersGrid.SelectedItem == null)
+                return;
+        }
+
+        private void AddSupplier_Click(object sender, RoutedEventArgs e)
+        {
+            ShowSupplierActionPanel();
+        }
+
+        private void EditSupplier_Click(object sender, RoutedEventArgs e)
+        {
+            if (SuppliersGrid.SelectedItem == null)
+                return;
+
+            ShowSupplierActionPanel();
+        }
+
+        private void ViewSupplierPurchases_Click(object sender, RoutedEventArgs e)
+        {
+            if (SuppliersGrid.SelectedItem == null)
+                return;
+        }
+
+        private void SaveSupplier_Click(object sender, RoutedEventArgs e)
+        {
+            HideSupplierActionPanel();
         }
     }
 }

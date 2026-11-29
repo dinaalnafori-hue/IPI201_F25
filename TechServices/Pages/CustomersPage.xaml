@@ -123,8 +123,8 @@
                 </UniformGrid>
             </StackPanel>
         </Border>
-    
-    <Border Grid.Row="5" Style="{StaticResource Card}" Margin="0,8,0,0">
+
+            <Border Grid.Row="5" Style="{StaticResource Card}" Margin="0,8,0,0">
                 <DataGrid x:Name="CustomersTable" Height="260" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False">
                 <DataGrid.Columns>
                     <DataGridTextColumn Header="#" Binding="{Binding RowNumber}" Width="60"/>

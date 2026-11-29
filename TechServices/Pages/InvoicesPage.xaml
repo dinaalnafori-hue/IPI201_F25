@@ -21,12 +21,7 @@
 
             <TextBlock Text="الفواتير" FontSize="22" FontWeight="Bold" Foreground="{StaticResource TextBrush}" Margin="6,0,6,12"/>
 
-            <Border Grid.Row="1"
-                    BorderBrush="#CBD5E1"
-                    BorderThickness="1"
-                    CornerRadius="8"
-                    Padding="12"
-                    Margin="0,0,0,12">
+            <Border Grid.Row="1"  Style="{StaticResource Card}" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,0,12">
                 <StackPanel>
                     <TextBlock Text="جدول الفواتير" FontSize="15" FontWeight="Bold" Margin="0,0,0,8"/>
 
