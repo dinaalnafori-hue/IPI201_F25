@@ -11,6 +11,8 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
+using TechServices.SQL_Connection;
+using System.Data.SqlClient;
 
 namespace TechServices
 {
@@ -26,22 +28,29 @@ namespace TechServices
 
         private void ShowPassword_Changed(object sender, RoutedEventArgs e)
         {
-            if (chkShowPassword.IsChecked == true)
-            {
-                PasswordInputVisible.Text = PasswordInput.Password;
-                PasswordInputVisible.Visibility = Visibility.Visible;
-                PasswordInput.Visibility = Visibility.Collapsed;
-            }
-            else
-            {
-                PasswordInput.Password = PasswordInputVisible.Text;
-                PasswordInput.Visibility = Visibility.Visible;
-                PasswordInputVisible.Visibility = Visibility.Collapsed;
-            }
+            //if (chkShowPassword.IsChecked == true)
+            //{
+            //    PasswordInputVisible.Text = PasswordInput.Password;
+            //    PasswordInputVisible.Visibility = Visibility.Visible;
+            //    PasswordInput.Visibility = Visibility.Collapsed;
+            //}
+            //else
+            //{
+            //    PasswordInput.Password = PasswordInputVisible.Text;
+            //    PasswordInput.Visibility = Visibility.Visible;
+            //    PasswordInputVisible.Visibility = Visibility.Collapsed;
+            //}
         }
 
         private void CreateDatabase_Click(object sender, RoutedEventArgs e)
         {
+            string server = txtServer.Text;
+            string db = txtDb.Text;
+            string username = txtUsername.Text;
+            string pass = PasswordInput.Text;
+            Create_DB createDb = new Create_DB();
+            Connection.Connect(server, username, pass);
+            createDb.Create_new_db(server, db, username, pass);
 
         }
 
