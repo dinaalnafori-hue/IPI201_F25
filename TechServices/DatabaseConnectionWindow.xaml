@@ -36,7 +36,7 @@
             <TextBox x:Name="txtUsername" Margin="0,0,0,14"/>
 
             <TextBlock Text="كلمة السر"  HorizontalAlignment="Right" Margin="0,0,0,6"/>
-            <TextBox x:Name="PasswordInput" Margin="0,0,0,14"/>
+            <PasswordBox x:Name="PasswordInput" Margin="0,0,0,14"/>
             <TextBox x:Name="PasswordInputVisible" Margin="0,0,0,14" Visibility="Collapsed"/>
             <CheckBox x:Name="chkShowPassword" Content="اظهار كلمة السر" HorizontalAlignment="Right" Margin="0,0,0,20" Checked="ShowPassword_Changed" Unchecked="ShowPassword_Changed"/>
 

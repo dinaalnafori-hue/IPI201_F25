@@ -28,18 +28,18 @@ namespace TechServices
 
         private void ShowPassword_Changed(object sender, RoutedEventArgs e)
         {
-            //if (chkShowPassword.IsChecked == true)
-            //{
-            //    PasswordInputVisible.Text = PasswordInput.Password;
-            //    PasswordInputVisible.Visibility = Visibility.Visible;
-            //    PasswordInput.Visibility = Visibility.Collapsed;
-            //}
-            //else
-            //{
-            //    PasswordInput.Password = PasswordInputVisible.Text;
-            //    PasswordInput.Visibility = Visibility.Visible;
-            //    PasswordInputVisible.Visibility = Visibility.Collapsed;
-            //}
+            if (chkShowPassword.IsChecked == true)
+            {
+                PasswordInputVisible.Text = PasswordInput.Password;
+                PasswordInputVisible.Visibility = Visibility.Visible;
+                PasswordInput.Visibility = Visibility.Collapsed;
+            }
+            else
+            {
+                PasswordInput.Password = PasswordInputVisible.Text;
+                PasswordInput.Visibility = Visibility.Visible;
+                PasswordInputVisible.Visibility = Visibility.Collapsed;
+            }
         }
 
         private void CreateDatabase_Click(object sender, RoutedEventArgs e)
@@ -47,10 +47,19 @@ namespace TechServices
             string server = txtServer.Text;
             string db = txtDb.Text;
             string username = txtUsername.Text;
-            string pass = PasswordInput.Text;
-            Create_DB createDb = new Create_DB();
+            string pass = PasswordInput.Password;
+            DatabaseInitializer din = new DatabaseInitializer();
             Connection.Connect(server, username, pass);
-            createDb.Create_new_db(server, db, username, pass);
+            if (din.CreateFullStructure(server, db, username, pass))
+            {
+                MessageBox.Show("Create Database is sucssful");
+            }
+
+            else 
+            {
+                MessageBox.Show("Create Database is failed"); 
+            }
+           
 
         }
 
