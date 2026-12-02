@@ -24,5 +24,15 @@ namespace TechServices.Pages
         {
             InitializeComponent();
         }
+
+        private void GenerateReport_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void PrintReport_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
     }
 }

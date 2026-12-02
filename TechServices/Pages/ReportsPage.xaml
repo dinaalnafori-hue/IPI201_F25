@@ -57,7 +57,7 @@
                 <StackPanel>
                     <TextBlock x:Name="TxtReportTitle" Text="تفاصيل التقرير" FontSize="15" FontWeight="Bold" Margin="0,0,0,8"/>
 
-                   
+                    <DataGrid x:Name="ReportGrid" MinHeight="200" AutoGenerateColumns="True" IsReadOnly="True" CanUserAddRows="False"/>
                 </StackPanel>
             </Border>
 
