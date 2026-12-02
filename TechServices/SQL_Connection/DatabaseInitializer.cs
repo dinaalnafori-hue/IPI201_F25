@@ -31,7 +31,7 @@ namespace TechServices.SQL_Connection
             {
                 if (cdb.Create_new_db(db))
                 {
-                    string connectionString =$@"Server=.\{server};Database={db};User Id={id};Password={pass};Encrypt=True;TrustServerCertificate=True;";
+                    string connectionString =$@"Server={server};Database={db};User Id={id};Password={pass};Encrypt=True;TrustServerCertificate=True;";
                     conn = new SqlConnection(connectionString);
                     AppConnectionString = connectionString;
                     File.WriteAllText(appConnFilePath, AppConnectionString);

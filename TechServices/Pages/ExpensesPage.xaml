@@ -5,10 +5,117 @@
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
       xmlns:local="clr-namespace:TechServices.Pages"
       mc:Ignorable="d" 
-      d:DesignHeight="450" d:DesignWidth="800"
-      Title="ExpensesPage">
+      d:DesignHeight="600" d:DesignWidth="1100"
+      Title="ExpensesPage"
+      FlowDirection="RightToLeft"
+      Background="{DynamicResource BackgroundBrush}">
 
-    <Grid>
-        
-    </Grid>
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            
+            <TextBlock Text="ادارة المصروفات" FontSize="22" FontWeight="Bold" Foreground="{StaticResource TextBrush}" Margin="6,0,6,12"/>
+
+            <Border Grid.Row="1" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,0,12">
+                <UniformGrid Columns="4">
+                    <StackPanel Margin="0,0,10,0">
+                        <TextBlock Text="تصفية حسب الفئة (Category)" Margin="0,0,0,4"/>
+                        <ComboBox x:Name="CmbFilterCategory"/>
+                    </StackPanel>
+
+                    <StackPanel Margin="0,0,10,0">
+                        <TextBlock Text="من تاريخ الدفع" Margin="0,0,0,4"/>
+                        <DatePicker x:Name="DpFilterFromDate"/>
+                    </StackPanel>
+
+                    <StackPanel Margin="0,0,10,0">
+                        <TextBlock Text="إلى تاريخ الدفع" Margin="0,0,0,4"/>
+                        <DatePicker x:Name="DpFilterToDate"/>
+                    </StackPanel>
+
+                    <StackPanel VerticalAlignment="Bottom">
+                        <Button Content="إعادة تعيين الفلتر" Style="{StaticResource PrimaryButton}" Click="ResetFilter_Click" Padding="12,6"/>
+                    </StackPanel>
+                </UniformGrid>
+            </Border>
+
+            <Border Grid.Row="2" Style="{StaticResource Card}" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,0,12">
+                <StackPanel>
+                    <TextBlock Text="جدول المصروفات" FontSize="15" FontWeight="Bold" Margin="0,0,0,8"/>
+                    <DataGrid x:Name="ExpensesGrid" MinHeight="180" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="فئة المصروف" Binding="{Binding CategoryName}" Width="145"/>
+                            <DataGridTextColumn Header="المبلغ" Binding="{Binding Amount}" Width="115"/>
+                            <DataGridTextColumn Header="الحالة" Binding="{Binding Status}" Width="110"/>
+                            <DataGridTextColumn Header="تاريخ الدفع" Binding="{Binding PaymentDate}" Width="130"/>
+                            <DataGridTextColumn Header="مدفوع إلى" Binding="{Binding PaidTo}" Width="150"/>
+                            <DataGridTextColumn Header="المسؤول عن التسجيل" Binding="{Binding RecordedByName}" Width="165"/>
+                            <DataGridTextColumn Header="الوصف" Binding="{Binding Description}" Width="150"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Row="3" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,0,12">
+                <WrapPanel>
+                    <Button Content="إضافة مصروف" Click="AddExpense_Click" Style="{StaticResource PrimaryButton}" Margin="0,0,8,8" Padding="14,6"/>
+                    <Button Content="تعديل مصروف" Click="EditExpense_Click" Style="{StaticResource PrimaryButton}" Margin="0,0,8,8" Padding="14,6"/>
+                    <Button Content="حفظ" Click="SaveExpense_Click" Style="{StaticResource PrimaryButton}" Margin="0,0,0,8" Padding="14,6"/>
+                </WrapPanel>
+            </Border>
+
+            <Border x:Name="ExpenseActionPanel"
+                    Grid.Row="4" Visibility="Collapsed" BorderThickness="1" CornerRadius="8" Padding="14">
+                <StackPanel>
+                    <TextBlock Text="بيانات المصروف" FontSize="15" FontWeight="Bold" Margin="0,0,0,10"/>
+
+                    <UniformGrid Columns="3">
+                        <StackPanel Margin="0,0,10,10">
+                            <TextBlock Text="فئة المصروف " Margin="0,0,0,4"/>
+                            <ComboBox x:Name="CmbCategory"/>
+                        </StackPanel>
+
+                        <StackPanel Margin="0,0,10,10">
+                            <TextBlock Text="المبلغ" Margin="0,0,0,4"/>
+                            <TextBox x:Name="TxtAmount"/>
+                        </StackPanel>
+
+                        <StackPanel Margin="0,0,0,10">
+                            <TextBlock Text="الحالة " Margin="0,0,0,4"/>
+                            <ComboBox x:Name="CmbStatus">
+                                <ComboBoxItem Content="مدفوع"/>
+                                <ComboBoxItem Content="غير مدفوع"/>
+                            </ComboBox>
+                        </StackPanel>
+
+                        <StackPanel Margin="0,0,10,10">
+                            <TextBlock Text="تاريخ الدفع " Margin="0,0,0,4"/>
+                            <DatePicker x:Name="DpPaymentDate"/>
+                        </StackPanel>
+
+                        <StackPanel Margin="0,0,10,10">
+                            <TextBlock Text="مدفوع إلى " Margin="0,0,0,4"/>
+                            <TextBox x:Name="TxtPaidTo"/>
+                        </StackPanel>
+
+                        <StackPanel Margin="0,0,10,10">
+                            <TextBlock Text="المسؤول عن التسجيل" Margin="0,0,0,4"/>
+                            <ComboBox x:Name="CmbRecordedBy"/>
+                        </StackPanel>
+
+                        <StackPanel Margin="0,0,10,10">
+                            <TextBlock Text="الوصف " Margin="0,0,0,4"/>
+                            <TextBox x:Name="TxtDescription"/>
+                        </StackPanel>
+                    </UniformGrid>
+                </StackPanel>
+            </Border>
+        </Grid>
+        </ScrollViewer>
 </Page>

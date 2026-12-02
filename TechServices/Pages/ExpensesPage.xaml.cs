@@ -23,6 +23,50 @@ namespace TechServices.Pages
         public ExpensesPage()
         {
             InitializeComponent();
+            ExpenseActionPanel.Visibility = Visibility.Collapsed;
+        }
+        private void ShowExpenseActionPanel()
+        {
+            ExpenseActionPanel.Visibility = Visibility.Visible;
+        }
+
+        private void HideExpenseActionPanel()
+        {
+            ExpenseActionPanel.Visibility = Visibility.Collapsed;
+        }
+
+        private void FilterExpenses_Changed(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void ResetFilter_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void ExpensesGrid_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (ExpensesGrid.SelectedItem == null)
+                return;
+        }
+
+        private void AddExpense_Click(object sender, RoutedEventArgs e)
+        {
+            ShowExpenseActionPanel();
+        }
+
+        private void EditExpense_Click(object sender, RoutedEventArgs e)
+        {
+            if (ExpensesGrid.SelectedItem == null)
+                return;
+
+            ShowExpenseActionPanel();
+        }
+
+        private void SaveExpense_Click(object sender, RoutedEventArgs e)
+        {
+            HideExpenseActionPanel();
         }
     }
 }
