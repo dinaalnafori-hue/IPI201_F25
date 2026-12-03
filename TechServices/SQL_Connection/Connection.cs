@@ -14,7 +14,7 @@ namespace TechServices.SQL_Connection
         static public string connectionString = "";
         public static void Connect(string server, string id, string pass)
         {
-            connectionString = $@"Server={server};Database=master;User Id={id};Password={pass};Encrypt=True;TrustServerCertificate=True;";
+            connectionString = $@"Server=.\{server};Database=master;User Id={id};Password={pass};Encrypt=True;TrustServerCertificate=True;";
    
         }
      

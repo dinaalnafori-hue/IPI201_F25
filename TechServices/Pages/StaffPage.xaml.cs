@@ -25,8 +25,7 @@ namespace TechServices.Pages
         {
             InitializeComponent();
         }
-
-        private void Add_Click(object sender, RoutedEventArgs e)
+        private void show_detail()
         {
             ProfileCard.Visibility = Visibility.Collapsed;
             SaffCard.Visibility = Visibility.Visible;
@@ -37,8 +36,15 @@ namespace TechServices.Pages
             DpHireDate.Text = string.Empty;
             CmbRole.SelectedIndex = -1;
             TxtSalary.Text = string.Empty;
-            CmbStatus.SelectedIndex= -1;
+            CmbStatus.SelectedIndex = -1;
             CmbFilterRole.SelectedIndex = -1;
+        }
+
+
+        private void Add_Click(object sender, RoutedEventArgs e)
+        {
+            show_detail();
+
         }
 
         private void Edit_Click(object sender, RoutedEventArgs e)
