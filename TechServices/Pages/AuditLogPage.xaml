@@ -5,10 +5,158 @@
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
       xmlns:local="clr-namespace:TechServices.Pages"
       mc:Ignorable="d" 
-      d:DesignHeight="450" d:DesignWidth="800"
-      Title="AuditLogPage">
+      d:DesignHeight="600" d:DesignWidth="1100"
+      Title="AuditLogPage"
+      FlowDirection="RightToLeft"
+      Background="{DynamicResource BackgroundBrush}">
 
-    <Grid>
-        
-    </Grid>
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
+        <Grid Margin="10">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Text="سجل العمليات" FontSize="22" FontWeight="Bold" Foreground="{StaticResource TextBrush}" Margin="6,0,6,12"/>
+
+            <Border Grid.Row="1" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,0,12">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <UniformGrid Grid.Row="0" Columns="4" Margin="0,0,0,10">
+                        <StackPanel Margin="0,0,10,0">
+                            <TextBlock Text="🔍 بحث " Margin="0,0,0,4"/>
+                            <TextBox x:Name="TxtSearchLog"/>
+                        </StackPanel>
+
+                        <StackPanel Margin="0,0,10,0">
+                            <TextBlock Text="نوع العملية" Margin="0,0,0,4"/>
+                            <ComboBox x:Name="CmbFilterActionType" SelectedIndex="0">
+                                <ComboBoxItem Content="الكل"/>
+                                <ComboBoxItem Content="إضافة"/>
+                                <ComboBoxItem Content="تعديل"/>
+                                <ComboBoxItem Content="حذف"/>
+                                <ComboBoxItem Content="تسجيل دخول"/>
+                                <ComboBoxItem Content="تغيير حالة"/>
+                            </ComboBox>
+                        </StackPanel>
+
+                        <StackPanel Margin="0,0,10,0">
+                            <TextBlock Text="القسم المتعلق بالعملية" Margin="0,0,0,4"/>
+                            <ComboBox x:Name="CmbFilterModule" SelectedIndex="0">
+                                <ComboBoxItem Content="الكل"/>
+                                <ComboBoxItem Content="الموظفون"/>
+                                <ComboBoxItem Content="العملاء"/>
+                                <ComboBoxItem Content=" المحاسبة"/>
+                                <ComboBoxItem Content=" الاستقبال"/>
+                                <ComboBoxItem Content="المهام"/>
+                                <ComboBoxItem Content="الفواتير والمدفوعات"/>
+                                <ComboBoxItem Content="المخزون"/>
+                                <ComboBoxItem Content="المصروفات"/>
+                                <ComboBoxItem Content="التنبيهات"/>
+                            </ComboBox>
+                        </StackPanel>
+
+                        <StackPanel Margin="0,0,0,0">
+                            <TextBlock Text="من تاريخ" Margin="0,0,0,4"/>
+                            <DatePicker x:Name="DpFromDate"/>
+                        </StackPanel>
+                    </UniformGrid>
+
+                    <UniformGrid Grid.Row="1" Columns="4">
+                        <StackPanel Margin="0,0,10,0">
+                            <TextBlock Text="إلى تاريخ" Margin="0,0,0,4"/>
+                            <DatePicker x:Name="DpToDate"/>
+                        </StackPanel>
+
+                        <Button Content="بحث وتصفية" Click="btnFilterLogs_Click" Style="{StaticResource PrimaryButton}" Margin="0,12,8,12"/>
+                        <Button Content="إعادة تعيين" Click="btnResetFilters_Click" Style="{StaticResource PrimaryButton}" Margin="0,12,8,12"/>
+                        
+                    </UniformGrid>
+                </Grid>
+            </Border>
+
+            <Border Grid.Row="2" Style="{StaticResource Card}" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,0,12">
+                <StackPanel>
+                    <TextBlock Text="العمليات المنفذة" FontSize="15" FontWeight="Bold" Margin="0,0,0,8"/>
+
+                    <DataGrid x:Name="ActivityLogsGrid" MinHeight="200" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="اسم المستخدم" Binding="{Binding Username}" Width="150"/>
+                            <DataGridTextColumn Header="نوع العملية" Binding="{Binding ActionType}" Width="140"/>
+                            <DataGridTextColumn Header="القسم المتعلق بالعملية" Binding="{Binding ModuleName}" Width="180"/>
+                            <DataGridTextColumn Header="وصف العملية" Binding="{Binding Description}" Width="150"/>
+                            <DataGridTextColumn Header="تاريخ ووقت التنفيذ" Binding="{Binding ExecutedAt}" Width="180"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Row="3" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,0,12">
+                <WrapPanel>
+                    <Button Content="عرض تفاصيل العملية" Click="btnViewLogDetails_Click" Style="{StaticResource PrimaryButton}" Padding="14,6"/>
+                </WrapPanel>
+            </Border>
+
+            <Border x:Name="LogDetailsPanel" Grid.Row="4" Visibility="Collapsed" BorderThickness="1" CornerRadius="8" Padding="14" Margin="0,0,0,12">
+                <StackPanel>
+                    <TextBlock Text="تفاصيل العملية" FontSize="15" FontWeight="Bold" Margin="0,0,0,10"/>
+
+                    <UniformGrid Columns="3">
+                        <StackPanel Margin="0,0,10,10">
+                            <TextBlock Text="اسم المستخدم" Margin="0,0,0,4"/>
+                            <TextBox x:Name="TxtDetailUsername" IsReadOnly="True"/>
+                        </StackPanel>
+
+                        <StackPanel Margin="0,0,10,10">
+                            <TextBlock Text="نوع العملية" Margin="0,0,0,4"/>
+                            <ComboBox x:Name="CmbDetailActionType" >
+                                <ComboBoxItem Content="إضافة"/>
+                                <ComboBoxItem Content="تعديل"/>
+                                <ComboBoxItem Content="حذف"/>
+                                <ComboBoxItem Content="تسجيل دخول"/>
+                                <ComboBoxItem Content="تغيير حالة"/>
+                            </ComboBox>
+                        </StackPanel>
+
+                        <StackPanel Margin="0,0,10,10">
+                            <TextBlock Text="القسم المتعلق بالعملية" Margin="0,0,0,4"/>
+                            <ComboBox x:Name="CmbDetailModule" >
+                                <ComboBoxItem Content="الموظفون"/>
+                                <ComboBoxItem Content="العملاء"/>
+                                <ComboBoxItem Content=" المحاسبة"/>
+                                <ComboBoxItem Content=" الاستقبال"/>
+                                <ComboBoxItem Content="المهام"/>
+                                <ComboBoxItem Content="الفواتير والمدفوعات"/>
+                                <ComboBoxItem Content="المخزون"/>
+                                <ComboBoxItem Content="المصروفات"/>
+                                <ComboBoxItem Content="التنبيهات"/>
+                            </ComboBox>
+                        </StackPanel>
+
+                        <StackPanel Margin="0,0,10,10">
+                            <TextBlock Text="تاريخ ووقت التنفيذ" Margin="0,0,0,4"/>
+                            <DatePicker x:Name="TxtDetailExecutedAt"/>
+                        </StackPanel>
+
+                        <StackPanel Margin="0,0,10,10">
+                            <TextBlock Text="وصف العملية" Margin="0,0,0,4"/>
+                            <TextBox x:Name="TxtDetailDescription" TextWrapping="Wrap" MinHeight="60"/>
+                        </StackPanel>
+                    </UniformGrid>
+                   
+                    <WrapPanel Margin="0,6,0,0">
+                        <Button Content="💾 حفظ" Style="{StaticResource PrimaryButton}" Margin="0,0,8,0" Click="btnSaveForm_Click"/>
+                        <Button Content="إغلاق" Click="btnCloseLogDetails_Click" Style="{StaticResource PrimaryButton}" Margin="0,0,8,0"/>
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </ScrollViewer>
 </Page>

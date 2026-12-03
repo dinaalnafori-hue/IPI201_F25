@@ -23,6 +23,36 @@ namespace TechServices.Pages
         public AuditLogPage()
         {
             InitializeComponent();
+            LogDetailsPanel.Visibility = Visibility.Collapsed;
+        }
+
+        private void btnFilterLogs_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void btnResetFilters_Click(object sender, RoutedEventArgs e)
+        {
+            TxtSearchLog.Clear();
+            CmbFilterActionType.SelectedIndex = 0;
+            CmbFilterModule.SelectedIndex = 0;
+            DpFromDate.SelectedDate = null;
+            DpToDate.SelectedDate = null;
+        }
+
+        private void btnViewLogDetails_Click(object sender, RoutedEventArgs e)
+        {
+            LogDetailsPanel.Visibility = Visibility.Visible;
+        }
+
+        private void btnSaveForm_Click(object sender, RoutedEventArgs e)
+        {
+            LogDetailsPanel.Visibility = Visibility.Collapsed;
+        }
+
+        private void btnCloseLogDetails_Click(object sender, RoutedEventArgs e)
+        {
+            LogDetailsPanel.Visibility = Visibility.Collapsed;
         }
     }
 }
