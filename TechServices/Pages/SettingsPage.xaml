@@ -5,10 +5,152 @@
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
       xmlns:local="clr-namespace:TechServices.Pages"
       mc:Ignorable="d" 
-      d:DesignHeight="450" d:DesignWidth="800"
-      Title="SettingsPage">
+      d:DesignHeight="600" d:DesignWidth="1100"
+      Title="SettingsPage"
+      FlowDirection="RightToLeft"
+      Background="{DynamicResource BackgroundBrush}">
 
-    <Grid>
-        
-    </Grid>
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
+        <Grid Margin="10">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Text="الاعدادات" FontSize="22" FontWeight="Bold" Foreground="{StaticResource TextBrush}" Margin="6,0,6,12"/>
+
+            <Border Grid.Row="1" Style="{StaticResource Card}" BorderThickness="1" CornerRadius="8" Padding="14" Margin="0,0,0,12">
+                <StackPanel>
+                    <TextBlock Text="بيانات الشركة" FontSize="15" FontWeight="Bold" Margin="0,0,0,10"/>
+
+                    <StackPanel x:Name="CompanyInfoViewPanel">
+                        <UniformGrid Columns="2">
+                            <StackPanel Margin="0,0,10,10" >
+                                <TextBlock Text="اسم الشركة" FontWeight="SemiBold" Opacity="0.7" Margin="0,0,0,2"/>
+                                <TextBlock x:Name="txtCompanyName" Text="شركة الخدمات التقنية" FontSize="14"/>
+                            </StackPanel>
+
+                            <StackPanel Margin="0,0,0,10">
+                                <TextBlock Text="الهاتف للتواصل" FontWeight="SemiBold" Opacity="0.7" Margin="0,0,0,2"/>
+                                <TextBlock x:Name="txtCompanyPhone" Text="" FontSize="14"/>
+                            </StackPanel>
+
+                            <StackPanel Margin="0,0,10,10">
+                                <TextBlock Text="البريد للتواصل" FontWeight="SemiBold" Opacity="0.7" Margin="0,0,0,2"/>
+                                <TextBlock x:Name="txtCompanyEmail" Text="" FontSize="14"/>
+                            </StackPanel>
+
+                            <StackPanel Margin="0,0,0,10">
+                                <TextBlock Text="العنوان" FontWeight="SemiBold" Opacity="0.7" Margin="0,0,0,2"/>
+                                <TextBlock x:Name="txtCompanyAddress" Text="" FontSize="14"/>
+                            </StackPanel>
+                        </UniformGrid>
+
+                        <WrapPanel Margin="0,6,0,0">
+                        <Button Content="تعديل بيانات الشركة" Click="btnEditCompanyInfo_Click" Style="{StaticResource PrimaryButton}" Padding="14,6"/>
+                        </WrapPanel>
+                    </StackPanel>
+                    
+                    <StackPanel x:Name="CompanyInfoEditPanel" Visibility="Collapsed">
+                        <UniformGrid Columns="2">
+                            <StackPanel Margin="0,0,10,10">
+                                <TextBlock Text="اسم الشركة" Margin="0,0,0,4"/>
+                                <TextBox x:Name="TxtCompanyName"/>
+                            </StackPanel>
+
+                            <StackPanel Margin="0,0,0,10">
+                                <TextBlock Text="الهاتف للتواصل" Margin="0,0,0,4"/>
+                                <TextBox x:Name="TxtCompanyPhone"/>
+                            </StackPanel>
+
+                            <StackPanel Margin="0,0,10,10">
+                                <TextBlock Text="البريد للتواصل" Margin="0,0,0,4"/>
+                                <TextBox x:Name="TxtCompanyEmail"/>
+                            </StackPanel>
+
+                            <StackPanel Margin="0,0,0,10">
+                                <TextBlock Text="العنوان" Margin="0,0,0,4"/>
+                                <TextBox x:Name="TxtCompanyAddress"/>
+                            </StackPanel>
+                        </UniformGrid>
+
+                        <WrapPanel Margin="0,6,0,0">
+                            <Button Content="حفظ" Click="btnSaveCompanyInfo_Click" Style="{StaticResource PrimaryButton}" Margin="0,0,8,0" Padding="16,6"/>
+                            <Button Content="إلغاء" Click="btnCancelCompanyInfo_Click" Style="{StaticResource PrimaryButton}" Padding="14,6"/>
+                        </WrapPanel>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Row="2" Style="{StaticResource Card}" BorderThickness="1" CornerRadius="8" Padding="14" Margin="0,0,0,12">
+                <StackPanel>
+                    <TextBlock Text="العملة ونسبة الضريبة" FontSize="15" FontWeight="Bold" Margin="0,0,0,10"/>
+
+                    <UniformGrid Columns="2">
+                        <StackPanel Margin="0,0,10,10">
+                            <TextBlock Text="العملة" Margin="0,0,0,4"/>
+                            <ComboBox x:Name="CmbCurrency" SelectedIndex="0">
+                                <ComboBoxItem Content="ليرة سورية"/>
+                                <ComboBoxItem Content="درهم"/>
+                                <ComboBoxItem Content="دولار"/>
+                                <ComboBoxItem Content="ريال"/>
+                            </ComboBox>
+                        </StackPanel>
+
+                        <StackPanel Margin="0,0,0,10">
+                            <TextBlock Text="نسبة الضريبة %" Margin="0,0,0,4"/>
+                            <TextBox x:Name="TxtTaxRate" Text="0"/>
+                        </StackPanel>
+                    </UniformGrid>
+
+                    <WrapPanel Margin="0,4,0,0">
+                        <Button Content="حفظ العملة والضريبة" Click="btnSaveFinanceSettings_Click" Style="{StaticResource PrimaryButton}" Padding="14,6"/>
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Row="3" Style="{StaticResource Card}" BorderThickness="1" CornerRadius="8" Padding="14" Margin="0,0,0,12">
+                <StackPanel>
+                    <TextBlock Text=" تغيير كلمة السر" FontSize="15" FontWeight="Bold" Margin="0,0,0,10"/>
+
+                    <UniformGrid Columns="3">
+                        <StackPanel Margin="0,0,10,10">
+                            <TextBlock Text="كلمة السر الحالية" Margin="0,0,0,4"/>
+                            <PasswordBox x:Name="PwdCurrentPassword"/>
+                        </StackPanel>
+
+                        <StackPanel Margin="0,0,10,10">
+                            <TextBlock Text="كلمة السر الجديدة" Margin="0,0,0,4"/>
+                            <PasswordBox x:Name="PwdNewPassword"/>
+                        </StackPanel>
+
+                        <StackPanel Margin="0,0,0,10">
+                            <TextBlock Text="تأكيد كلمة السر الجديدة" Margin="0,0,0,4"/>
+                            <PasswordBox x:Name="PwdConfirmPassword"/>
+                        </StackPanel>
+                    </UniformGrid>
+
+                    <WrapPanel Margin="0,4,0,0">
+                        <Button Content="تغيير كلمة السر" Click="btnChangeMyPassword_Click" Style="{StaticResource PrimaryButton}" Padding="14,6"/>
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Row="4" Style="{StaticResource Card}" BorderThickness="1" CornerRadius="8" Padding="14">
+                <StackPanel>
+                    <TextBlock Text="التنبيهات" FontSize="15" FontWeight="Bold" Margin="0,0,0,10"/>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                        <RadioButton x:Name="RbNotificationsOn" GroupName="NotificationsState" Content="تشغيل" IsChecked="True" Margin="0,0,20,0"/>
+                        <RadioButton x:Name="RbNotificationsOff" GroupName="NotificationsState" Content="إيقاف"/>
+                    </StackPanel>
+
+                    <Button Content="حفظ" Click="btnSaveNotificationSettings_Click" Style="{StaticResource PrimaryButton}" HorizontalAlignment="Left" Padding="16,6"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </ScrollViewer>
 </Page>

@@ -68,7 +68,7 @@ namespace TechServices
                 "ServiceRequests" => new ServiceRequestsPage(),
                 "RequestTracking" => new RequestTrackingPage(),
                 "TaskAssignment" => new TaskAssignmentPage(),
-                "ServicesPricing" => new ServicesPricingPage(),
+                "JobsAndServices" => new JobsAndServicesPage(),
                 "Invoices" => new InvoicesPage(),
                 "Payments" => new PaymentsPage(),
                 "Inventory" => new InventoryPage(),

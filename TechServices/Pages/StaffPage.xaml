@@ -55,7 +55,7 @@
         <Border x:Name="SaffCard" Grid.Row="3" Visibility="Collapsed" BorderBrush="Gray" BorderThickness="1" Padding="12" Margin="0,0,0,10">
             <StackPanel>
                     <TextBlock x:Name="TxtFormTitle" Text="البيانات" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,12"/>
-                    <UniformGrid Columns="3">
+                    <UniformGrid Columns="2">
                     <StackPanel Width="200" Margin="6,0,6,12">
                             <TextBlock Text="الاسم" Margin="0,0,0,4" FontSize="10" Foreground="{StaticResource MutedTextBrush}"/>
                         <TextBox x:Name="TxtName"/>
@@ -68,10 +68,15 @@
                                 <ComboBoxItem Content="ذكر"/>
                             </ComboBox>
                         </StackPanel>
-
+                      
                         <StackPanel Width="200" Margin="6,0,6,12">
                             <TextBlock Text="رقم الهاتف" Margin="0,0,0,4" FontSize="10" Foreground="{StaticResource MutedTextBrush}"/>
                             <TextBox x:Name="TxtPhone"/>
+                        </StackPanel>
+
+                        <StackPanel Width="200" Margin="6,0,6,12">
+                            <TextBlock Text="البريد الالكتروني" Margin="0,0,0,4" FontSize="10" Foreground="{StaticResource MutedTextBrush}"/>
+                            <TextBox x:Name="TxtEmail"/>
                         </StackPanel>
 
                         <StackPanel Width="200" Margin="6,0,6,12">
@@ -79,30 +84,41 @@
                         <DatePicker x:Name="DpHireDate"/>
                     </StackPanel>
 
-                    <StackPanel Width="200" Margin="6,0,6,12">
+                        <StackPanel Width="200" Margin="6,0,6,12">
+                            <TextBlock Text="تاريخ الميلاد" Margin="0,0,0,4" FontSize="10" Foreground="{StaticResource MutedTextBrush}"/>
+                            <DatePicker x:Name="DpBirthDate"/>
+                        </StackPanel>
+
+                        <StackPanel Width="200" Margin="6,0,6,12">
                             <TextBlock Text="الوظيفة" Margin="0,0,0,4" FontSize="10" Foreground="{StaticResource MutedTextBrush}"/>
-                        <ComboBox x:Name="CmbRole">
-                            <ComboBoxItem Content="فني"/>
-                            <ComboBoxItem Content="موظف"/>
-                            <ComboBoxItem Content="محاسب"/>
-                            <ComboBoxItem Content="استقبال"/>
-                            <ComboBoxItem Content="المسؤول عن التخزين"/>
-                        </ComboBox>
-                    </StackPanel>
+                            <ComboBox x:Name="CmbRole"/>
+                        </StackPanel>
 
                     <StackPanel Width="200" Margin="6,0,6,12">
                             <TextBlock Text="الراتب" Margin="0,0,0,4" FontSize="10" Foreground="{StaticResource MutedTextBrush}"/>
                         <TextBox x:Name="TxtSalary"/>
                     </StackPanel>
 
-                    <StackPanel Width="200" Margin="6,0,6,12">
+                        <StackPanel Width="200" Margin="6,0,6,12">
                             <TextBlock Text="حالة الموظف" Margin="0,0,0,4" FontSize="10" Foreground="{StaticResource MutedTextBrush}" />
-                        <ComboBox x:Name="CmbStatus">
-                            <ComboBoxItem Content="نشط"/>
-                            <ComboBoxItem Content="غير نشط"/>
-                        </ComboBox>
+                            <ComboBox x:Name="CmbStatus">
+                                <ComboBoxItem Content="نشط"/>
+                                <ComboBoxItem Content="غير نشط"/>
+                            </ComboBox>
+                        </StackPanel>
+                    </UniformGrid>
+
+                    <StackPanel>
+                        <StackPanel Margin="6,0,6,12">
+                            <TextBlock Text="العنوان" FontSize="10" Margin="0,0,0,4" Foreground="{StaticResource MutedTextBrush}"/>
+                            <TextBox x:Name="TxtAddress" Height="50" TextWrapping="Wrap" AcceptsReturn="True"/>
+
+                            <StackPanel Margin="6,0,6,12">
+                                <TextBlock Text="ملاحظات" FontSize="12" Margin="0,0,0,4" Foreground="{StaticResource MutedTextBrush}"/>
+                                <TextBox x:Name="TxtNotes"  Height="50" TextWrapping="Wrap" AcceptsReturn="True"/>
+                            </StackPanel>
+                        </StackPanel>
                     </StackPanel>
-                </UniformGrid>
 
                 <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
                         <Button Content="💾 حفظ" Style="{StaticResource PrimaryButton}" Margin="0,0,8,0" Click="Save_Click"/>
@@ -124,12 +140,16 @@
                 <DataGridTextColumn Header="#" Binding="{Binding RowNumber}" Width="60"/>
                 <DataGridTextColumn Header="الاسم" Binding="{Binding Name}" Width="100"/>
                 <DataGridTextColumn Header="الجنس" Binding="{Binding Name}" Width="80"/>
+                <DataGridTextColumn Header="العنوان" Binding="{Binding Address}" Width="80"/>
                 <DataGridTextColumn Header="رقم الهاتف" Binding="{Binding Phone}" Width="150"/>
+                <DataGridTextColumn Header=" البريد الاكتروني" Binding="{Binding Email}" Width="150"/>
                 <DataGridTextColumn Header="تاريخ التوظيف" Binding="{Binding HireDate}" Width="150"/>
+                <DataGridTextColumn Header="تاريخ الميلاد" Binding="{Binding BirthDate}" Width="150"/>
                 <DataGridTextColumn Header="الوظيفة" Binding="{Binding Role}" Width="150"/>
                 <DataGridTextColumn Header="الراتب" Binding="{Binding Salary}" Width="150"/>
                 <DataGridTextColumn Header="حالة الموظف" Binding="{Binding Status}" Width="150"/>
-            </DataGrid.Columns>
+                <DataGridTextColumn Header="ملاحظات" Binding="{Binding Notes}" Width="150"/>
+                </DataGrid.Columns>
                 </DataGrid>
             </Border> 
         </Grid>
