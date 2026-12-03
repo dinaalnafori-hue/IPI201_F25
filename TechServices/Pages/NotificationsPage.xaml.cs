@@ -23,6 +23,33 @@ namespace TechServices.Pages
         public NotificationsPage()
         {
             InitializeComponent();
+            NotificationDetailsPanel.Visibility = Visibility.Collapsed;
         }
-    }
+
+        private void btnFilterNotifications_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void btnViewDetails_Click(object sender, RoutedEventArgs e)
+        {
+            NotificationDetailsPanel.Visibility = Visibility.Visible;
+        }
+
+        private void btnMarkAsRead_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void btnSaveForm_Click(object sender, RoutedEventArgs e)
+        {
+            NotificationDetailsPanel.Visibility = Visibility.Collapsed;
+        }
+
+        private void btnCloseDetails_Click(object sender, RoutedEventArgs e)
+        {
+            NotificationDetailsPanel.Visibility = Visibility.Collapsed;
+        }
+    
+}
 }
