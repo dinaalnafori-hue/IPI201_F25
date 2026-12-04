@@ -7,7 +7,7 @@ using System.Windows;
 using Microsoft.Data.SqlClient;
 using System.IO;
 
-namespace TechServices.SQL_Connection
+namespace TechServices.Database
 {
     class DatabaseInitializer
     { 
@@ -16,6 +16,7 @@ namespace TechServices.SQL_Connection
         SqlConnection conn;
         SqlCommand cmd;
         Create_Table ct;
+        Create_Procedures cp;
         public static string AppConnectionString { get; private set; }
         private static readonly string appConnFilePath = "AppConnection.txt";
         public string GetConnectionString()
@@ -37,6 +38,8 @@ namespace TechServices.SQL_Connection
                     File.WriteAllText(appConnFilePath, AppConnectionString);
                     ct = new Create_Table();
                     ct.CreateAllTables(AppConnectionString);
+                    cp = new Create_Procedures();
+                    cp.CreateAllProcedures(AppConnectionString);
 
                     return true;
                 }

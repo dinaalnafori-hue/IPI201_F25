@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 using Microsoft.Data.SqlClient;
 using System.IO;
 
-namespace TechServices.SQL_Connection
+namespace TechServices.Database
 {
     class Create_Table
     {
@@ -19,8 +19,7 @@ namespace TechServices.SQL_Connection
             {
                 string filePath = Path.Combine(
                     AppDomain.CurrentDomain.BaseDirectory,
-                    "Create_TB&Proc",
-                    "CreateTables.sql"
+                    "Database", "Scripts", "Tables", "CreateTables.sql"
                 );
 
                 string script = File.ReadAllText(filePath);

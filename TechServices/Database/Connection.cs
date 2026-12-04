@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 using System.Windows;
 using Microsoft.Data.SqlClient;
 using System.IO;
-namespace TechServices.SQL_Connection
+namespace TechServices.Database
 {
     
     class Connection

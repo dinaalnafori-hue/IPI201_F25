@@ -9,7 +9,7 @@ using Microsoft.Data.SqlClient;
 using System.IO;
 using System.Xml.Linq;
 
-namespace TechServices.SQL_Connection
+namespace TechServices.Database
 {
     class Create_DB
     {
