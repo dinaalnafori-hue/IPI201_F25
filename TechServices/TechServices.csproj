@@ -13,7 +13,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <None Update="Create_TB&amp;Proc\CreateTables.sql">
+    <None Update="Create_TB&amp;Proc\Create_All_Tables\CreateTables.sql">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
   </ItemGroup>
